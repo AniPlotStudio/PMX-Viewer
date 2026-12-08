@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+(function(){var m=matchMedia('(prefers-color-scheme: dark)');
+function apply(){document.documentElement.dataset.theme=localStorage.getItem('theme')||(m.matches?'dark':'light');}
+apply();m.addEventListener('change',function(){if(!localStorage.getItem('theme'))apply();});window.__applyTheme=apply;})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PMX Viewer — the best MMD model viewer for Mac</title>
+<meta name="description" content="Free, native macOS app to open and preview MikuMikuDance (MMD) .pmx model files. Press Space in Finder for a 3D Quick Look preview, see real model thumbnails, or open a lightweight viewer. No Windows or Blender needed.">
+<meta name="keywords" content="PMX viewer, MMD viewer Mac, MikuMikuDance Mac, open PMX file Mac, PMX Quick Look, PMX thumbnail, MMD model viewer">
+<link rel="canonical" href="https://aniplotstudio.github.io/PMX-Viewer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PMX Viewer — the best MMD model viewer for Mac">
+<meta property="og:description" content="Press Space in Finder to see any .pmx model in 3D. Free, native, offline, notarized by Apple.">
+<meta property="og:url" content="https://aniplotstudio.github.io/PMX-Viewer/">
+<meta property="og:image" content="https://aniplotstudio.github.io/PMX-Viewer/display-modes.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PMX Viewer","operatingSystem":"macOS 13 or later","applicationCategory":"MultimediaApplication","description":"Free, native macOS app to open and preview MikuMikuDance (MMD) .pmx model files with Quick Look, Finder thumbnails and a lightweight viewer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/AniPlotStudio/PMX-Viewer/releases/latest","url":"https://aniplotstudio.github.io/PMX-Viewer/"}
+</script>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--text2:#515154;--border:#d2d2d7;--accent:#0071e3;--accent2:#0a84ff;--hover:#f0f4ff;--radius:12px;--code:#f0f0f3}
+[data-theme="dark"]{--bg:#1c1c1e;--card:#2c2c2e;--text:#f5f5f7;--text2:#d6d6dc;--border:#3a3a3c;--hover:#2a3040;--accent:#2997ff;--code:#232325}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:96vw;max-width:1920px;margin:0 auto}
+.ico{width:1em;height:1em;fill:currentColor;flex:none;vertical-align:-0.125em}
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(180%) blur(16px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:56px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text)}
+.brand .ico{width:22px;height:22px;color:var(--accent)}
+nav .links{display:flex;gap:22px;margin-left:auto;font-size:14px}
+nav .links a{color:var(--text2)}
+.iconbtn{background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;width:34px;height:34px;display:grid;place-items:center;cursor:pointer}
+.hero{text-align:center;padding:88px 0 40px}
+.hero h1{font-size:clamp(36px,5.2vw,72px);line-height:1.05;letter-spacing:-0.025em;margin:0 auto 18px;max-width:16ch;font-weight:800}
+.hero p.lead{font-size:clamp(17px,1.6vw,21px);color:var(--text2);max-width:40em;margin:0 auto 32px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid transparent}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{border-color:var(--border);color:var(--text)}
+.btn:hover{text-decoration:none;filter:brightness(1.08)}
+.cmd{display:inline-flex;align-items:center;gap:12px;max-width:100%;background:var(--code);border:1px solid var(--border);border-radius:var(--radius);padding:10px 10px 10px 16px;font:14px/1.4 ui-monospace,"SF Mono",Menlo,monospace;color:var(--text)}
+.cmd code{overflow-x:auto;white-space:nowrap}
+.cmd button{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:6px 10px;cursor:pointer;font:500 13px -apple-system,system-ui,sans-serif}
+.meta{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;color:var(--text2);font-size:14px;margin:18px 0 0}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+.shot{margin:44px auto 0;max-width:1280px}
+.shot img{width:100%;border-radius:18px;border:1px solid var(--border);box-shadow:0 30px 80px rgba(0,0,0,.25);cursor:zoom-in;display:block}
+.credit{font-size:12.5px;color:var(--text2);margin-top:10px;text-align:center}
+section{padding:72px 0}
+h2{font-size:clamp(28px,3vw,42px);letter-spacing:-0.02em;text-align:center;margin:0 0 12px}
+.sub{color:var(--text2);text-align:center;max-width:40em;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1400px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+.card .ico{width:30px;height:30px;color:var(--accent);margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--text2);font-size:15px}
+.modes{max-width:1280px;margin:0 auto}
+.modes img{width:100%;border-radius:var(--radius);border:1px solid var(--border);cursor:zoom-in;display:block;background:#fff}
+.steps{max-width:900px;margin:0 auto;counter-reset:s;display:grid;gap:14px}
+.step{display:flex;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px}
+.step::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:700}
+.step p{margin:0;color:var(--text2)}
+.step b{color:var(--text)}
+.faq{max-width:900px;margin:0 auto;display:grid;gap:10px}
+details{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";color:var(--text2);font-weight:400}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0 0;color:var(--text2)}
+footer{border-top:1px solid var(--border);padding:32px 0 48px;color:var(--text2);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;gap:12px}
+.lb.on{display:flex}
+.lb img{max-width:94vw;max-height:84vh;border-radius:10px}
+.lb .cap{color:#e5e5ea;font-size:14px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:22px;cursor:pointer}
+.lb .prev{left:2vw}.lb .next{right:2vw}
+@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}nav .links a.hide-s{display:none}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.hero{padding-top:56px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M225.6,62.64l-88-48.17a19.91,19.91,0,0,0-19.2,0l-88,48.17A20,20,0,0,0,20,80.19v95.62a20,20,0,0,0,10.4,17.55l88,48.17a19.89,19.89,0,0,0,19.2,0l88-48.17A20,20,0,0,0,236,175.81V80.19A20,20,0,0,0,225.6,62.64ZM128,36.57,200,76,128,115.4,56,76ZM44,96.79l72,39.4v76.67L44,173.44Zm96,116.07V136.19l72-39.4v76.65Z"/></svg>PMX Viewer</a>
+  <div class="links">
+    <a class="hide-s" href="#features">Features</a>
+    <a class="hide-s" href="#install">Install</a>
+    <a class="hide-s" href="#faq">FAQ</a>
+    <a href="https://github.com/AniPlotStudio/PMX-Viewer">GitHub</a>
+  </div>
+  <button class="iconbtn" id="theme" aria-label="Toggle dark mode"><span class="t-dark"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></span><span class="t-light"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg></span></button>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <h1>The best MMD model viewer for Mac</h1>
+  <p class="lead">Select a <b>.pmx</b> file in Finder and press Space to see it in 3D. Real model thumbnails instead of blank icons, and a lightweight viewer when you need more. No MikuMikuDance, Windows or Blender needed.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/AniPlotStudio/PMX-Viewer/releases/latest"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M227,168a12,12,0,0,0-4.21-5.09C207.25,152.22,204,133.68,204,120c0-16.17,12.68-30.6,20.25-37.76a12,12,0,0,0,0-17.43C210.89,52.17,188.81,44,168,44a76.29,76.29,0,0,0-40,11.37,75.59,75.59,0,0,0-93.58,11A78.64,78.64,0,0,0,12,123.51,131,131,0,0,0,53.43,216,43.81,43.81,0,0,0,83.6,228h87.69a43.87,43.87,0,0,0,32.05-13.85,127.63,127.63,0,0,0,18.4-25.39c1.57-2.88,3-5.71,4.14-8.41C227.47,176.67,229.12,172.87,227,168Zm-41.23,29.82A19.78,19.78,0,0,1,171.29,204H83.6a19.85,19.85,0,0,1-13.7-5.42A107.18,107.18,0,0,1,36,122.88,54.49,54.49,0,0,1,51.5,83.28,50.86,50.86,0,0,1,88,68h.72A51.5,51.5,0,0,1,120.48,79.4a12,12,0,0,0,15,0A51.41,51.41,0,0,1,168,68a67.24,67.24,0,0,1,29.88,7.4C186.26,89.66,180,105.13,180,120c0,23.33,7.47,42.89,21.25,56.19A103.3,103.3,0,0,1,185.76,197.81ZM128.75,13A43.83,43.83,0,0,1,142.17,1.51a12,12,0,0,1,11.64,21,19.84,19.84,0,0,0-6.11,5.24A12,12,0,0,1,128.75,13Z"/></svg>Download for Mac</a>
+    <a class="btn ghost" href="https://github.com/AniPlotStudio/PMX-Viewer"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M212.62,75.17A63.7,63.7,0,0,0,206.39,26,12,12,0,0,0,196,20a63.71,63.71,0,0,0-50,24H126A63.71,63.71,0,0,0,76,20a12,12,0,0,0-10.39,6,63.7,63.7,0,0,0-6.23,49.17A61.5,61.5,0,0,0,52,104v8a60.1,60.1,0,0,0,45.76,58.28A43.66,43.66,0,0,0,92,192v4H76a20,20,0,0,1-20-20,44.05,44.05,0,0,0-44-44,12,12,0,0,0,0,24,20,20,0,0,1,20,20,44.05,44.05,0,0,0,44,44H92v12a12,12,0,0,0,24,0V192a20,20,0,0,1,40,0v40a12,12,0,0,0,24,0V192a43.66,43.66,0,0,0-5.76-21.72A60.1,60.1,0,0,0,220,112v-8A61.5,61.5,0,0,0,212.62,75.17ZM196,112a36,36,0,0,1-36,36H112a36,36,0,0,1-36-36v-8a37.87,37.87,0,0,1,6.13-20.12,11.65,11.65,0,0,0,1.58-11.49,39.9,39.9,0,0,1-.4-27.72,39.87,39.87,0,0,1,26.41,17.8A12,12,0,0,0,119.82,68h32.35a12,12,0,0,0,10.11-5.53,39.84,39.84,0,0,1,26.41-17.8,39.9,39.9,0,0,1-.4,27.72,12,12,0,0,0,1.61,11.53A37.85,37.85,0,0,1,196,104Z"/></svg>View on GitHub</a>
+  </div>
+  <div class="cmd"><code id="cmd">curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.sh | bash</code><button id="copy"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg><span>Copy</span></button></div>
+  <div class="meta">
+    <span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Free</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>macOS 13+</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Apple silicon &amp; Intel</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,36H48A20,20,0,0,0,28,56v56c0,54.29,26.32,87.22,48.4,105.29,23.71,19.39,47.44,26,48.44,26.29a12.1,12.1,0,0,0,6.32,0c1-.28,24.73-6.9,48.44-26.29,22.08-18.07,48.4-51,48.4-105.29V56A20,20,0,0,0,208,36Zm-4,76c0,35.71-13.09,64.69-38.91,86.15A126.28,126.28,0,0,1,128,219.38a126.14,126.14,0,0,1-37.09-21.23C65.09,176.69,52,147.71,52,112V60H204ZM79.51,144.49a12,12,0,1,1,17-17L112,143l47.51-47.52a12,12,0,0,1,17,17l-56,56a12,12,0,0,1-17,0Z"/></svg>Notarized by Apple</span>
+  </div>
+  <div class="shot"><img src="demo.gif" alt="PMX Viewer demo: rotate, zoom, switch display modes, floor grid and dark background" data-cap="PMX Viewer in action"></div>
+  <div class="credit">Model: YYB Hatsune Miku NT by SANMU YYB · Hatsune Miku © Crypton Future Media, INC. www.piapro.net</div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Everything you need to look at a model</h2>
+  <p class="sub">Built for people with a folder full of MMD downloads.</p>
+  <div class="grid">
+    <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M251,123.13c-.37-.81-9.13-20.26-28.48-39.61C196.63,57.67,164,44,128,44S59.37,57.67,33.51,83.52C14.16,102.87,5.4,122.32,5,123.13a12.08,12.08,0,0,0,0,9.75c.37.82,9.13,20.26,28.49,39.61C59.37,198.34,92,212,128,212s68.63-13.66,94.48-39.51c19.36-19.35,28.12-38.79,28.49-39.61A12.08,12.08,0,0,0,251,123.13Zm-46.06,33C183.47,177.27,157.59,188,128,188s-55.47-10.73-76.91-31.88A130.36,130.36,0,0,1,29.52,128,130.45,130.45,0,0,1,51.09,99.89C72.54,78.73,98.41,68,128,68s55.46,10.73,76.91,31.89A130.36,130.36,0,0,1,226.48,128,130.45,130.45,0,0,1,204.91,156.12ZM128,84a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,84Zm0,64a20,20,0,1,1,20-20A20,20,0,0,1,128,148Z"/></svg><h3>Quick Look in Finder</h3><p>Press Space on any .pmx file. Rotate, zoom and pan right in the preview window.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,28H88A20,20,0,0,0,68,48V60H48A20,20,0,0,0,28,80V208a20,20,0,0,0,20,20H176a20,20,0,0,0,20-20V188h12a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM92,52H204v59.72l-9.86-9.86a20,20,0,0,0-28.28,0L103.72,164H92Zm80,152H52V84H68v84a20,20,0,0,0,20,20h84Zm-34.34-40L180,121.66l24,24V164ZM108,88a20,20,0,1,1,20,20A20,20,0,0,1,108,88Z"/></svg><h3>Real thumbnails</h3><p>Every .pmx icon shows a full-body render, so you find the right model at a glance.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M225.6,62.64l-88-48.17a19.91,19.91,0,0,0-19.2,0l-88,48.17A20,20,0,0,0,20,80.19v95.62a20,20,0,0,0,10.4,17.55l88,48.17a19.89,19.89,0,0,0,19.2,0l88-48.17A20,20,0,0,0,236,175.81V80.19A20,20,0,0,0,225.6,62.64ZM128,36.57,200,76,128,115.4,56,76ZM44,96.79l72,39.4v76.67L44,173.44Zm96,116.07V136.19l72-39.4v76.65Z"/></svg><h3>MMD-style shading</h3><p>Uses the model's own toon and sphere textures, so it looks the way the author made it.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><h3>Built for checking</h3><p>Six display modes including wireframe and normals, per-material solo, missing-texture report.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg><h3>Copy the view</h3><p>Copy the current view to the clipboard, with an optional transparent background.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,36H48A20,20,0,0,0,28,56v56c0,54.29,26.32,87.22,48.4,105.29,23.71,19.39,47.44,26,48.44,26.29a12.1,12.1,0,0,0,6.32,0c1-.28,24.73-6.9,48.44-26.29,22.08-18.07,48.4-51,48.4-105.29V56A20,20,0,0,0,208,36Zm-4,76c0,35.71-13.09,64.69-38.91,86.15A126.28,126.28,0,0,1,128,219.38a126.14,126.14,0,0,1-37.09-21.23C65.09,176.69,52,147.71,52,112V60H204ZM79.51,144.49a12,12,0,1,1,17-17L112,143l47.51-47.52a12,12,0,0,1,17,17l-56,56a12,12,0,0,1-17,0Z"/></svg><h3>Native and private</h3><p>Written in Swift, works fully offline, collects no data. English, 简体中文, 日本語, 한국어.</p></div>
+  </div>
+</div></section>
+
+<section id="modes" style="padding-top:0"><div class="wrap">
+  <h2>Six display modes</h2>
+  <p class="sub">Textured, Flat, Clay, Textured + Wireframe, Wireframe and Normals.</p>
+  <div class="modes"><img src="display-modes.png" alt="The six display modes of PMX Viewer" data-cap="Display modes"></div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install in a minute</h2>
+  <p class="sub">Paste the one-line command above into Terminal, or install the DMG by hand.</p>
+  <div class="steps">
+    <div class="step"><p><b>Download</b> the latest DMG from the <a href="https://github.com/AniPlotStudio/PMX-Viewer/releases/latest">Releases page</a>.</p></div>
+    <div class="step"><p><b>Drag PMX Viewer</b> into the Applications folder.</p></div>
+    <div class="step"><p><b>Open it once</b> from Applications. This registers the Quick Look and thumbnail extensions.</p></div>
+    <div class="step"><p><b>Press Space</b> on any .pmx file in Finder.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <h2>FAQ</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="faq">
+    <details><summary>How do I open a PMX file on a Mac?</summary><p>Install PMX Viewer, then select the .pmx file in Finder and press Space, or double-click it to open it in the viewer app.</p></details>
+    <details><summary>Is there a MikuMikuDance viewer for macOS?</summary><p>MikuMikuDance itself runs only on Windows. PMX Viewer is a native Mac app for viewing MMD models (PMX 2.0 and 2.1) without MikuMikuDance.</p></details>
+    <details><summary>Can Finder show thumbnails for PMX files?</summary><p>Yes. After installation, the icon of every .pmx file is a render of the model.</p></details>
+    <details><summary>Does it play VMD motions or physics?</summary><p>No. PMX Viewer is for looking at models. For animation, use MikuMikuDance, or Blender with the MMD Tools add-on.</p></details>
+    <details><summary>Does it open PMD files?</summary><p>Not yet. Only .pmx files are supported.</p></details>
+    <details><summary>Is it free?</summary><p>Yes, for any noncommercial use. Commercial use is not permitted by the license.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>PMX Viewer by <a href="https://github.com/AniPlotStudio">AniPlot Studio</a> · <a href="https://github.com/AniPlotStudio/PMX-Viewer/blob/main/LICENSE.md">PolyForm Noncommercial</a></span>
+  <span>Docs: <a href="https://github.com/AniPlotStudio/PMX-Viewer#readme">English</a> · <a href="https://github.com/AniPlotStudio/PMX-Viewer/blob/main/README.zh-CN.md">简体中文</a> · <a href="https://github.com/AniPlotStudio/PMX-Viewer/blob/main/README.ja.md">日本語</a> · <a href="https://github.com/AniPlotStudio/PMX-Viewer/blob/main/README.ko.md">한국어</a></span>
+</div></footer>
+
+<div class="lb" id="lb"><button class="nav prev" aria-label="Previous">&#8249;</button><img alt=""><div class="cap"></div><button class="nav next" aria-label="Next">&#8250;</button></div>
+
+<script>
+(function(){
+var root=document.documentElement,tb=document.getElementById('theme');
+function paint(){var d=root.dataset.theme==='dark';tb.querySelector('.t-dark').style.display=d?'':'none';tb.querySelector('.t-light').style.display=d?'none':'';}
+paint();tb.onclick=function(){localStorage.setItem('theme',root.dataset.theme==='dark'?'light':'dark');window.__applyTheme();paint();};
+var cb=document.getElementById('copy');
+cb.onclick=function(){navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function(){cb.querySelector('span').textContent='Copied';setTimeout(function(){cb.querySelector('span').textContent='Copy';},1600);});};
+var imgs=[].slice.call(document.querySelectorAll('img[data-cap]')),lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.cap'),cur=0;
+function show(i){cur=(i+imgs.length)%imgs.length;li.src=imgs[cur].src;lc.textContent=(cur+1)+' / '+imgs.length+' · '+imgs[cur].dataset.cap;lb.classList.add('on');}
+imgs.forEach(function(im,i){im.onclick=function(){show(i);};});
+lb.querySelector('.prev').onclick=function(e){e.stopPropagation();show(cur-1);};
+lb.querySelector('.next').onclick=function(e){e.stopPropagation();show(cur+1);};
+lb.onclick=function(e){if(e.target===lb)lb.classList.remove('on');};
+document.addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+})();
+</script>
+</body>
+</html>
