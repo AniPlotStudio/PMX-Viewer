@@ -14,7 +14,7 @@ cp -R Shared/*.lproj "$TMP/"
 if [[ "${DEMO_OUT:-}" == *.mp4 ]]; then
   ffmpeg -loglevel error -y -framerate 25 -i "$TMP/frames/f%04d.png" \
     -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -movflags +faststart -an "$DEMO_OUT"
-  ffmpeg -loglevel error -y -i "$TMP/frames/f0000.png" -q:v 3 "${DEMO_OUT%.mp4}-poster.jpg"
+  ffmpeg -loglevel error -y -i "$TMP/frames/f0000.png" -fflags +bitexact -flags:v +bitexact -q:v 3 "${DEMO_OUT%.mp4}-poster.jpg"
   rm -rf "$TMP"; ls -lh "$DEMO_OUT"; exit 0
 fi
 # Prefer gifski (cross-frame palette, clean and small); fall back to ffmpeg if not installed
