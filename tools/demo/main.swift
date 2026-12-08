@@ -7,7 +7,9 @@ let app = NSApplication.shared
 app.setActivationPolicy(.prohibited)
 let args = CommandLine.arguments
 let url = URL(fileURLWithPath: args[1]); let out = args[2]
-let size = NSSize(width: 480, height: 640)
+// View size in points; frames are rendered at 2x. Override with DEMO_SIZE=960x540 (gives 1920x1080 frames)
+let sizeArg = (ProcessInfo.processInfo.environment["DEMO_SIZE"] ?? "480x640").split(separator: "x").compactMap { Double($0) }
+let size = NSSize(width: sizeArg[0], height: sizeArg[1])
 let win = NSWindow(contentRect: NSRect(origin: NSPoint(x: -4000, y: -4000), size: size), styleMask: [.borderless], backing: .buffered, defer: false)
 win.isOpaque = false; win.backgroundColor = .clear
 let v = PMXViewerView(frame: NSRect(origin: .zero, size: size))
@@ -21,11 +23,17 @@ func frame() {
     let scene = v.renderImage(transparent: false)!
     let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds)!
     v.sceneView.isHidden = true; v.cacheDisplay(in: v.bounds, to: rep); v.sceneView.isHidden = false
-    let img = NSImage(size: v.bounds.size); img.lockFocus()
+    // Compose into a fixed 2x bitmap so the output size does not depend on the screen scale
+    let r = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
+                             bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                             colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+    r.size = size
+    NSGraphicsContext.saveGraphicsState()
+    NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: r)
+    NSGraphicsContext.current?.imageInterpolation = .high
     scene.draw(in: v.bounds)
     rep.draw(in: v.bounds, from: .zero, operation: .sourceOver, fraction: 1, respectFlipped: true, hints: nil)
-    img.unlockFocus()
-    let r = NSBitmapImageRep(data: img.tiffRepresentation!)!
+    NSGraphicsContext.restoreGraphicsState()
     try! r.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: String(format: "%@/f%04d.png", out, n)))
     n += 1
 }
