@@ -1,0 +1,24 @@
+#!/bin/zsh
+# Generates the demo GIF docs/demo.gif used in the docs: tools/make_demo.sh <model.pmx>
+set -euo pipefail
+cd "$(dirname "$0")/.."
+MODEL="${1:?Usage: tools/make_demo.sh <model.pmx>}"
+TMP=$(mktemp -d)
+swiftc -O -o "$TMP/demo" Shared/PMXLoader.swift Shared/PMXSceneHelpers.swift Shared/PMXSceneView.swift \
+  Shared/PMXViewerView.swift Shared/PMXSettings.swift tools/demo/main.swift
+mkdir "$TMP/frames"
+# Bundle the string tables so hover captions render as text; English by default, switch with DEMO_LANG=zh-Hans etc.
+cp -R Shared/*.lproj "$TMP/"
+"$TMP/demo" "$MODEL" "$TMP/frames" -AppleLanguages "(${DEMO_LANG:-en})"
+# Prefer gifski (cross-frame palette, clean and small); fall back to ffmpeg if not installed
+if command -v gifski >/dev/null; then
+  gifski --quiet --fps 25 --width 360 --quality 88 --lossy-quality 80 --motion-quality 85 \
+    -o docs/demo.gif "$TMP"/frames/f*.png
+else
+  ffmpeg -loglevel error -y -framerate 25 -i "$TMP/frames/f%04d.png" \
+    -vf "scale=360:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=sierra2_4a:diff_mode=rectangle" \
+    -loop 0 docs/demo.gif
+fi
+[[ -n "${KEEP_FRAMES:-}" ]] && cp -R "$TMP/frames" "$KEEP_FRAMES"
+rm -rf "$TMP"
+ls -lh docs/demo.gif
