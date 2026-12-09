@@ -28,7 +28,7 @@ jobs:
           $rows
           $m = (Get-ChildItem samples -Filter *.pmx | Select-Object -First 1).FullName
           & windows/target/release/probe.exe preview $m out/preview
-          $p = Start-Process windows/target/release/PMXViewer.exe -ArgumentList '--selftest',"`"$m`"",(Resolve-Path out).Path + '\viewer' -PassThru
+          $p = Start-Process windows/target/release/PMXViewer.exe -ArgumentList '--selftest',"`"$m`"","$((Resolve-Path out).Path)\viewer" -PassThru
           $p.WaitForExit(120000) | Out-Null
           Get-ChildItem out -Recurse | Select-Object -ExpandProperty FullName
       - uses: actions/upload-artifact@v4
