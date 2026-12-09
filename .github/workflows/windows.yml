@@ -1,0 +1,37 @@
+name: Windows
+
+on:
+  push:
+    paths: ["windows/**", "scripts/get.ps1", "samples/**", ".github/workflows/windows.yml"]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (x64)
+        working-directory: windows
+        run: cargo build --release -p pmx_shell -p probe -p viewer
+      - name: Install for this user
+        shell: pwsh
+        run: ./scripts/get.ps1 -From windows/target/release -Machine
+      - name: Thumbnails through the Windows shell
+        shell: pwsh
+        run: |
+          New-Item out -ItemType Directory | Out-Null
+          $rows = foreach ($m in Get-ChildItem samples -Filter *.pmx) {
+            $ms = & windows/target/release/probe.exe thumb $m.FullName "out/$($m.BaseName).png" 256 2>&1 | Select-Object -Last 1
+            "$($m.Name)`t$ms"
+          }
+          $rows | Set-Content out/timings.tsv
+          $rows
+          $m = (Get-ChildItem samples -Filter *.pmx | Select-Object -First 1).FullName
+          & windows/target/release/probe.exe preview $m out/preview
+          $p = Start-Process windows/target/release/PMXViewer.exe -ArgumentList '--selftest',"`"$m`"",(Resolve-Path out).Path + '\viewer' -PassThru
+          $p.WaitForExit(120000) | Out-Null
+          Get-ChildItem out -Recurse | Select-Object -ExpandProperty FullName
+      - uses: actions/upload-artifact@v4
+        with:
+          name: thumbnails-x64
+          path: out/

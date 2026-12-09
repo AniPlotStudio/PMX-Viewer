@@ -1,19 +1,26 @@
-# PMX Viewer — the best MMD model viewer for Mac
+# PMX Viewer — the best MMD model viewer for Mac and Windows
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 [![Release](https://img.shields.io/github/v/release/AniPlotStudio/PMX-Viewer)](../../releases/latest)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple)
+![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows)
 ![Apple silicon + Intel](https://img.shields.io/badge/arch-Apple%20silicon%20%7C%20Intel-555555)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE.md)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-orange)
 
-**PMX Viewer is a free, native macOS app for opening and previewing MikuMikuDance (MMD) model files (`.pmx`).** Select a model in Finder and press Space to see it in 3D, get real thumbnails instead of blank icons, or open it in a lightweight viewer. No MikuMikuDance, Windows, virtual machine or Blender needed.
+**PMX Viewer is a free, native app for Mac and Windows that opens and previews MikuMikuDance (MMD) model files (`.pmx`).** On a Mac, select a model in Finder and press Space to see it in 3D. On Windows, see it in Explorer's preview pane. Both get real thumbnails instead of blank icons and a lightweight viewer. No MikuMikuDance, virtual machine or Blender needed.
 
-Install in one line (paste into Terminal):
+Install in one line. On a Mac, paste into Terminal:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.sh | bash
+```
+
+On Windows, paste into PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1 | iex
 ```
 
 ![PMX Viewer: change the view, zoom in, switch display modes, floor grid and dark background](docs/demo.gif)
@@ -26,7 +33,8 @@ curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scrip
 - **Find the right model at a glance.** Finder thumbnails show each model's full body, so a folder of downloads is no longer a wall of identical icons.
 - **Looks the way the author made it.** Materials use the model's own toon and sphere textures for MMD-style shading.
 - **Built for checking models.** Six display modes including wireframe and normals, per-material solo, and a list of missing textures.
-- **Native, private and safe.** Written in Swift for Apple silicon and Intel, works fully offline, collects no data, and is signed and notarized by Apple.
+- **Native, private and safe.** Swift on the Mac (signed and notarized by Apple), Rust on Windows (x64 and ARM64). Works fully offline and collects no data.
+- **Same look on both systems.** Windows renders models with the same toon shading, framing and six display modes as the Mac app.
 - **Free and open source** for noncommercial use.
 
 ## Contents
@@ -35,6 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scrip
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Windows](#windows)
 - [Usage](#usage)
 - [Settings](#settings)
 - [FAQ](#faq)
@@ -61,8 +70,8 @@ PMX Viewer shows the mesh, materials and textures of PMX 2.0 and 2.1 files. Mate
 
 ## Requirements
 
-- macOS 13 Ventura or later
-- Apple silicon or Intel Mac
+- macOS 13 Ventura or later, Apple silicon or Intel
+- Windows 11, x64 or ARM64 (see [Windows](#windows))
 
 ## Installation
 
@@ -86,6 +95,37 @@ The script downloads the latest notarized release, checks its SHA-256 checksum, 
 The app is signed with a Developer ID and notarized by Apple.
 
 To check that the extensions are active, open **System Settings → General → Login Items & Extensions → Quick Look** (macOS 15 and later) or **System Settings → Privacy & Security → Extensions → Quick Look** (macOS 13–14) and make sure **PMX Viewer** is turned on.
+
+## Windows
+
+### What you get
+
+| | |
+|---|---|
+| **Thumbnails** | In File Explorer, `.pmx` files show a full-body render of the model in Medium, Large and Extra large icon views. |
+| **Preview pane** | Turn on the preview pane (**View → Show → Preview pane**, or Alt+P) and select a `.pmx` file. Drag to rotate, right-drag to pan, scroll to zoom. |
+| **Viewer app** | Double-click a `.pmx` file to open it in PMX Viewer. Six display modes from the **View** menu or keys `1`–`6`, `B` for a dark background, `F` or double-click to reset. Drop a file on the window to open it. |
+
+### Install
+
+Paste into PowerShell (no administrator rights needed):
+
+```powershell
+irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1 | iex
+```
+
+The script picks the x64 or ARM64 build, checks its SHA-256 checksum, installs into your user folder and registers the thumbnail, the preview pane and the viewer for `.pmx` files. If another app already opens `.pmx` files, it stays the default; choose **Open with → PMX Viewer** instead. Run the line again at any time to update.
+
+### Uninstall
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1))) -Uninstall
+```
+
+### Notes
+
+- Models opened from a network share show without textures in thumbnails, because Windows hands the file over without its location. Copy the model folder to a local drive to see it textured.
+- If thumbnails still show the old icon, sign out and back in, or restart File Explorer.
 
 ## Usage
 
@@ -157,6 +197,9 @@ Click the gear button. Settings are shared between Quick Look and the viewer app
 
 **How do I open a PMX file on a Mac?**
 Install PMX Viewer, then select the `.pmx` file in Finder and press Space, or double-click it to open it in the viewer app.
+
+**How do I see PMX thumbnails in Windows File Explorer?**
+Install PMX Viewer for Windows with the one-line PowerShell command above. `.pmx` files then show a 3D render as their icon, and the preview pane shows the model in 3D.
 
 **Is there a MikuMikuDance viewer for macOS?**
 MikuMikuDance itself runs only on Windows. PMX Viewer is a native Mac app for viewing MMD models (PMX 2.0 and 2.1) without MikuMikuDance.

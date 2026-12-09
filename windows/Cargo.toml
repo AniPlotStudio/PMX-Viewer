@@ -1,0 +1,14 @@
+[workspace]
+resolver = "2"
+members = ["core", "probe", "shell", "win", "viewer"]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2021"
+license-file = "../LICENSE.md"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "unwind"

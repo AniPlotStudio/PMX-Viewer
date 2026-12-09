@@ -1,0 +1,17 @@
+[package]
+name = "pmx_win"
+version.workspace = true
+edition.workspace = true
+description = "Interactive 3D view window for Windows (preview pane and viewer app)"
+
+[dependencies]
+pmx_core = { path = "../core" }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_System_LibraryLoader",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }

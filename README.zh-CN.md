@@ -1,19 +1,26 @@
-# PMX Viewer：Mac 上最好用的 MMD 模型查看器
+# PMX Viewer：Mac 和 Windows 上最好用的 MMD 模型查看器
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
 [![Release](https://img.shields.io/github/v/release/AniPlotStudio/PMX-Viewer)](../../releases/latest)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple)
+![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows)
 ![Apple silicon + Intel](https://img.shields.io/badge/arch-Apple%20silicon%20%7C%20Intel-555555)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE.md)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-orange)
 
-**PMX Viewer 是一款免费的 macOS 原生应用，用来打开和预览 MikuMikuDance（MMD）模型文件（`.pmx`）。** 在访达里选中模型按空格就能 3D 查看，文件图标直接显示模型缩略图，也能用轻巧的查看器打开。不用装 MikuMikuDance、Windows、虚拟机或 Blender。
+**PMX Viewer 是一款免费的 Mac 和 Windows 原生应用，用来打开和预览 MikuMikuDance（MMD）模型文件（`.pmx`）。** 在访达里选中模型按空格就能 3D 查看，文件图标直接显示模型缩略图，也能用轻巧的查看器打开。Windows 上则在资源管理器的预览窗格里 3D 查看。不用装 MikuMikuDance、虚拟机或 Blender。
 
 一行命令安装（粘贴到“终端”）：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.sh | bash
+```
+
+Windows 上粘贴到 PowerShell：
+
+```powershell
+irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1 | iex
 ```
 
 ![PMX Viewer 演示：换角度、放大、切换显示模式、地面网格和深色背景](docs/demo.gif)
@@ -26,7 +33,8 @@ curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scrip
 - **一眼找到想要的模型。** 访达缩略图显示每个模型的全身，下载的一堆模型不再是一模一样的白图标。
 - **还原作者做的样子。** 材质使用模型自带的 toon 和 sphere 贴图，按 MMD 的方式着色。
 - **适合检查模型。** 六种显示模式（含线框和法线）、单独显示某个材质、列出缺失的贴图。
-- **原生、私密、安全。** Swift 编写，支持 Apple 芯片和 Intel，完全离线、不收集任何数据，经 Apple 签名和公证。
+- **原生、私密、安全。** Mac 版用 Swift 编写（经 Apple 签名和公证），Windows 版用 Rust 编写（支持 x64 和 ARM64）。完全离线、不收集任何数据。
+- **两个系统看起来一样。** Windows 版用和 Mac 版相同的 toon 着色、取景和六种显示模式。
 - **免费开源**，非商业用途随便用。
 
 ## 目录
@@ -35,6 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scrip
 - [功能](#功能)
 - [系统要求](#系统要求)
 - [安装](#安装)
+- [Windows](#windows)
 - [使用](#使用)
 - [设置](#设置)
 - [常见问题](#常见问题)
@@ -63,6 +72,7 @@ PMX Viewer 显示 PMX 2.0 和 2.1 文件的网格、材质和贴图。材质按 
 
 - macOS 13 Ventura 或更新版本
 - Apple 芯片或 Intel 芯片的 Mac
+- Windows 11（x64 或 ARM64），见 [Windows](#windows)
 
 ## 安装
 
@@ -86,6 +96,37 @@ curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scrip
 本程序使用 Developer ID 签名，并通过了苹果公证。
 
 确认扩展已启用：macOS 15 及以后打开 **系统设置 → 通用 → 登录项与扩展 → 快速查看**，macOS 13–14 打开 **系统设置 → 隐私与安全性 → 扩展 → 快速查看**，确认 **PMX Viewer** 已打开。
+
+## Windows
+
+### 能做什么
+
+| | |
+|---|---|
+| **缩略图** | 资源管理器里，`.pmx` 文件在中图标、大图标、超大图标视图下显示模型全身。 |
+| **预览窗格** | 打开预览窗格（**查看 → 显示 → 预览窗格**，或 Alt+P），选中 `.pmx` 文件。拖动旋转，右键拖动平移，滚轮缩放。 |
+| **查看器** | 双击 `.pmx` 文件用 PMX Viewer 打开。**视图**菜单或按键 `1`–`6` 切换六种显示模式，`B` 切换深色背景，`F` 或双击复位。把文件拖进窗口即可打开。 |
+
+### 安装
+
+粘贴到 PowerShell（不需要管理员权限）：
+
+```powershell
+irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1 | iex
+```
+
+脚本会自动选 x64 或 ARM64 版本、校验 SHA-256、装进你的用户目录，并为 `.pmx` 注册缩略图、预览窗格和查看器。如果已有别的软件打开 `.pmx`，它仍是默认程序，可用 **打开方式 → PMX Viewer**。随时重跑这行命令即可更新。
+
+### 卸载
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1))) -Uninstall
+```
+
+### 说明
+
+- 放在网络共享上的模型，缩略图不带贴图：Windows 交给缩略图程序时不告诉它文件在哪。把模型文件夹复制到本机磁盘就有贴图了。
+- 缩略图还是旧图标时，注销重新登录，或重启资源管理器。
 
 ## 使用
 

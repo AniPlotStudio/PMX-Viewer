@@ -270,11 +270,16 @@ enum PMXLoader {
         var elements: [SCNGeometryElement] = []
         var materials: [SCNMaterial] = []
         var start = 0
+        // Frame only what is drawn: stray vertices no visible face uses would otherwise shrink the model to a dot
+        var lo = SIMD3<Float>(repeating: .greatestFiniteMagnitude), hi = -lo
         for m in model.materials {
             let end = min(start + m.indexCount, model.indices.count)
             defer { start = end }
             if m.diffuse.w < 0.01 || end <= start { continue }   // hidden by default
             elements.append(SCNGeometryElement(indices: Array(model.indices[start..<end]), primitiveType: .triangles))
+            for i in model.indices[start..<end] where Int(i) < model.positions.count {
+                lo = simd_min(lo, model.positions[Int(i)]); hi = simd_max(hi, model.positions[Int(i)])
+            }
 
             let mat = SCNMaterial()
             mat.name = m.name
@@ -316,6 +321,7 @@ enum PMXLoader {
         geometry.materials = materials
         let node = SCNNode(geometry: geometry)
         node.name = "model"
+        if lo.x <= hi.x { node.boundingBox = (SCNVector3(lo), SCNVector3(hi)) }
 
         let scene = SCNScene()
         scene.background.contents = NSColor(white: 0.93, alpha: 1)
@@ -330,18 +336,26 @@ enum PMXLoader {
         key.eulerAngles = SCNVector3(-0.5, 0.4, 0)
         scene.rootNode.addChildNode(key)
 
-        // Camera: aimed at the bounding box, full-body front view
+        // Camera (thumbnails): full-body front view aimed at the bounding box. Long props that point at the
+        // camera (lances, guns) are seen from the side, and props much wider than tall are turned 45° so they
+        // run corner to corner and fill more of the square icon. Same rules as the Windows renderer.
         let (minV, maxV) = node.boundingBox
-        let center = SCNVector3((minV.x + maxV.x) / 2, (minV.y + maxV.y) / 2, (minV.z + maxV.z) / 2)
-        let height = max(maxV.y - minV.y, maxV.x - minV.x, 0.001)
+        let b0 = SIMD3<Float>(minV), b1 = SIMD3<Float>(maxV), d = b1 - b0
+        let c = (b0 + b1) / 2
+        let side = d.z > 1.5 * max(d.x, d.y)
+        let (w, h, depth) = side ? (d.z, d.y, d.x) : (d.x, d.y, d.z)
+        let roll: Float = w > 3 * h ? -.pi / 4 : 0
+        let fitted = roll == 0 ? max(h, w) : (w + h) / Float(2).squareRoot()
+        let height = max(fitted, 0.001)
         let cam = SCNNode(); cam.camera = SCNCamera()
         cam.camera!.fieldOfView = 30
         let distance = height / (2 * tan(15 * .pi / 180)) * 1.1
         // Near clip plane scales with model size so small props are not clipped
         cam.camera!.zNear = Double(max(distance * 0.01, 0.0001))
-        cam.camera!.zFar = Double(distance + height * 20 + (maxV.z - minV.z))
-        cam.position = SCNVector3(center.x, center.y, maxV.z + distance)
-        cam.look(at: center)
+        cam.camera!.zFar = Double(distance + height * 20 + depth)
+        cam.position = side ? SCNVector3(b1.x + distance, c.y, c.z) : SCNVector3(c.x, c.y, b1.z + distance)
+        cam.look(at: SCNVector3(c))
+        if roll != 0 { cam.simdLocalRotate(by: simd_quatf(angle: roll, axis: [0, 0, 1])) }
         cam.name = "camera"
         scene.rootNode.addChildNode(cam)
         return (scene, model)

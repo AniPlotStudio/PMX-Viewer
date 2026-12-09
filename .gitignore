@@ -6,3 +6,4 @@ xcuserdata/
 .claude/
 dist/
 PMXQuickLook.xcodeproj/
+target/

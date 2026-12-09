@@ -5,11 +5,11 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 MODEL="${1:?Usage: tools/make_demo.sh <model.pmx>}"
 TMP=$(mktemp -d)
-swiftc -O -o "$TMP/demo" Shared/PMXLoader.swift Shared/PMXSceneHelpers.swift Shared/PMXSceneView.swift \
-  Shared/PMXViewerView.swift Shared/PMXSettings.swift tools/demo/main.swift
+swiftc -O -o "$TMP/demo" macos/Shared/PMXLoader.swift macos/Shared/PMXSceneHelpers.swift macos/Shared/PMXSceneView.swift \
+  macos/Shared/PMXViewerView.swift macos/Shared/PMXSettings.swift tools/demo/main.swift
 mkdir "$TMP/frames"
 # Bundle the string tables so hover captions render as text; English by default, switch with DEMO_LANG=zh-Hans etc.
-cp -R Shared/*.lproj "$TMP/"
+cp -R macos/Shared/*.lproj "$TMP/"
 "$TMP/demo" "$MODEL" "$TMP/frames" -AppleLanguages "(${DEMO_LANG:-en})"
 if [[ "${DEMO_OUT:-}" == *.mp4 ]]; then
   ffmpeg -loglevel error -y -framerate 25 -i "$TMP/frames/f%04d.png" \

@@ -1,19 +1,26 @@
-# PMX Viewer：Mac で最高の MMD モデルビューア
+# PMX Viewer：Mac と Windows で最高の MMD モデルビューア
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語** · [한국어](README.ko.md)
 
 [![Release](https://img.shields.io/github/v/release/AniPlotStudio/PMX-Viewer)](../../releases/latest)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple)
+![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows)
 ![Apple silicon + Intel](https://img.shields.io/badge/arch-Apple%20silicon%20%7C%20Intel-555555)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE.md)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-orange)
 
-**PMX Viewer は、MikuMikuDance（MMD）のモデルファイル（`.pmx`）を開いてプレビューできる、無料の macOS ネイティブアプリです。** Finder でモデルを選んでスペースキーを押すだけで 3D 表示、アイコンにはモデルのサムネイル、軽量なビューアで開くこともできます。MikuMikuDance・Windows・仮想マシン・Blender は不要です。
+**PMX Viewer は、MikuMikuDance（MMD）のモデルファイル（`.pmx`）を開いてプレビューできる、無料の Mac・Windows ネイティブアプリです。** Finder でモデルを選んでスペースキーを押すだけで 3D 表示、アイコンにはモデルのサムネイル、軽量なビューアで開くこともできます。Windows ではエクスプローラーのプレビューウィンドウで 3D 表示できます。MikuMikuDance・仮想マシン・Blender は不要です。
 
 1 行でインストール（ターミナルに貼り付け）：
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.sh | bash
+```
+
+Windows では PowerShell に貼り付け：
+
+```powershell
+irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1 | iex
 ```
 
 ![PMX Viewer：視点の切り替え、ズーム、表示モード、床グリッドとダーク背景](docs/demo.gif)
@@ -26,7 +33,8 @@ curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scrip
 - **目当てのモデルがひと目でわかる。** Finder のサムネイルに各モデルの全身が表示され、ダウンロードしたモデルが同じアイコンの山になりません。
 - **作者の意図どおりの見た目。** モデル自身のトゥーン・スフィアテクスチャを使い、MMD 風に描画します。
 - **モデルのチェックに便利。** ワイヤーフレームや法線を含む 6 つの表示モード、材質ごとの単独表示、見つからないテクスチャの一覧。
-- **ネイティブ・プライベート・安全。** Swift 製で Apple シリコンと Intel に対応。完全オフラインで動作し、データは一切収集しません。Apple の署名・公証済みです。
+- **ネイティブ・プライベート・安全。** Mac 版は Swift 製（Apple の署名・公証済み）、Windows 版は Rust 製（x64・ARM64 対応）。完全オフラインで動作し、データは一切収集しません。
+- **どちらの OS でも同じ見た目。** Windows 版も Mac 版と同じトゥーンシェーディング、構図、6 つの表示モードで描画します。
 - **無料のオープンソース**（非商用）。
 
 ## 目次
@@ -35,6 +43,7 @@ curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scrip
 - [機能](#機能)
 - [動作環境](#動作環境)
 - [インストール](#インストール)
+- [Windows](#windows)
 - [使い方](#使い方)
 - [設定](#設定)
 - [よくある質問](#よくある質問)
@@ -63,6 +72,7 @@ PMX 2.0／2.1 のメッシュ、材質、テクスチャを表示します。材
 
 - macOS 13 Ventura 以降
 - Apple シリコンまたは Intel の Mac
+- Windows 11（x64 または ARM64）、[Windows](#windows) を参照
 
 ## インストール
 
@@ -86,6 +96,37 @@ curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scrip
 Developer ID で署名され、Apple の公証を受けています。
 
 拡張機能が有効か確認するには、macOS 15 以降は **システム設定 → 一般 → ログイン項目と機能拡張 → クイックルック**、macOS 13〜14 は **システム設定 → プライバシーとセキュリティ → 機能拡張 → クイックルック** を開き、**PMX Viewer** がオンになっていることを確認してください。
+
+## Windows
+
+### できること
+
+| | |
+|---|---|
+| **サムネイル** | エクスプローラーで、`.pmx` ファイルが中アイコン・大アイコン・特大アイコン表示でモデルの全身を表示します。 |
+| **プレビューウィンドウ** | プレビューウィンドウを開き（**表示 → 表示 → プレビュー ウィンドウ**、または Alt+P）、`.pmx` ファイルを選びます。ドラッグで回転、右ドラッグで移動、ホイールでズーム。 |
+| **ビューア** | `.pmx` ファイルをダブルクリックすると PMX Viewer で開きます。**表示**メニューまたは `1`–`6` キーで 6 つの表示モード、`B` で暗い背景、`F` かダブルクリックでリセット。ウィンドウにファイルをドロップしても開けます。 |
+
+### インストール
+
+PowerShell に貼り付け（管理者権限は不要）：
+
+```powershell
+irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1 | iex
+```
+
+x64 版か ARM64 版を自動で選び、SHA-256 を確認してユーザーフォルダーにインストールし、`.pmx` のサムネイル・プレビュー・ビューアを登録します。すでに別のアプリが `.pmx` を開くよう設定されている場合はそのままなので、**プログラムから開く → PMX Viewer** を使ってください。同じコマンドをもう一度実行すれば更新できます。
+
+### アンインストール
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1))) -Uninstall
+```
+
+### 補足
+
+- ネットワーク共有上のモデルは、サムネイルにテクスチャが付きません。Windows がファイルの場所を渡さないためです。モデルのフォルダーをローカルドライブにコピーすると表示されます。
+- サムネイルが古いアイコンのままなら、サインアウトし直すかエクスプローラーを再起動してください。
 
 ## 使い方
 

@@ -8,18 +8,18 @@ apply();m.addEventListener('change',function(){if(!localStorage.getItem('theme')
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PMX Viewer — the best MMD model viewer for Mac</title>
-<meta name="description" content="Free, native macOS app to open and preview MikuMikuDance (MMD) .pmx model files. Press Space in Finder for a 3D Quick Look preview, see real model thumbnails, or open a lightweight viewer. No Windows or Blender needed.">
-<meta name="keywords" content="PMX viewer, MMD viewer Mac, MikuMikuDance Mac, open PMX file Mac, PMX Quick Look, PMX thumbnail, MMD model viewer">
+<title>PMX Viewer — the best MMD model viewer for Mac and Windows</title>
+<meta name="description" content="Free, native app for Mac and Windows to open and preview MikuMikuDance (MMD) .pmx model files. Press Space in Finder or use the Explorer preview pane to see a model in 3D, get real model thumbnails, or open a lightweight viewer. No MikuMikuDance or Blender needed.">
+<meta name="keywords" content="PMX viewer, MMD viewer Mac, MikuMikuDance Mac, open PMX file Mac, PMX Quick Look, PMX thumbnail, MMD model viewer, PMX viewer Windows, PMX thumbnail Windows Explorer">
 <link rel="canonical" href="https://aniplotstudio.github.io/PMX-Viewer/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="PMX Viewer — the best MMD model viewer for Mac">
+<meta property="og:title" content="PMX Viewer — the best MMD model viewer for Mac and Windows">
 <meta property="og:description" content="Press Space in Finder to see any .pmx model in 3D. Free, native, offline, notarized by Apple.">
 <meta property="og:url" content="https://aniplotstudio.github.io/PMX-Viewer/">
 <meta property="og:image" content="https://aniplotstudio.github.io/PMX-Viewer/demo-poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PMX Viewer","operatingSystem":"macOS 13 or later","applicationCategory":"MultimediaApplication","description":"Free, native macOS app to open and preview MikuMikuDance (MMD) .pmx model files with Quick Look, Finder thumbnails and a lightweight viewer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/AniPlotStudio/PMX-Viewer/releases/latest","url":"https://aniplotstudio.github.io/PMX-Viewer/"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"PMX Viewer","operatingSystem":"macOS 13 or later, Windows 11","applicationCategory":"MultimediaApplication","description":"Free, native macOS app to open and preview MikuMikuDance (MMD) .pmx model files with Quick Look, Finder thumbnails and a lightweight viewer.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"downloadUrl":"https://github.com/AniPlotStudio/PMX-Viewer/releases/latest","url":"https://aniplotstudio.github.io/PMX-Viewer/"}
 </script>
 <style>
 :root{--bg:#f5f5f7;--card:#fff;--text:#1d1d1f;--text2:#515154;--border:#d2d2d7;--accent:#0071e3;--accent2:#0a84ff;--hover:#f0f4ff;--radius:12px;--code:#f0f0f3}
@@ -100,15 +100,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
-  <h1>The best MMD model viewer for Mac</h1>
-  <p class="lead">Select a <b>.pmx</b> file in Finder and press Space to see it in 3D. Real model thumbnails instead of blank icons, and a lightweight viewer when you need more. No MikuMikuDance, Windows or Blender needed.</p>
+  <h1>The best MMD model viewer for Mac and Windows</h1>
+  <p class="lead">Select a <b>.pmx</b> file in Finder and press Space to see it in 3D. Real model thumbnails instead of blank icons, and a lightweight viewer when you need more. On Windows, see it in the Explorer preview pane. No MikuMikuDance or Blender needed.</p>
   <div class="cta">
     <a class="btn primary" href="https://github.com/AniPlotStudio/PMX-Viewer/releases/latest"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M227,168a12,12,0,0,0-4.21-5.09C207.25,152.22,204,133.68,204,120c0-16.17,12.68-30.6,20.25-37.76a12,12,0,0,0,0-17.43C210.89,52.17,188.81,44,168,44a76.29,76.29,0,0,0-40,11.37,75.59,75.59,0,0,0-93.58,11A78.64,78.64,0,0,0,12,123.51,131,131,0,0,0,53.43,216,43.81,43.81,0,0,0,83.6,228h87.69a43.87,43.87,0,0,0,32.05-13.85,127.63,127.63,0,0,0,18.4-25.39c1.57-2.88,3-5.71,4.14-8.41C227.47,176.67,229.12,172.87,227,168Zm-41.23,29.82A19.78,19.78,0,0,1,171.29,204H83.6a19.85,19.85,0,0,1-13.7-5.42A107.18,107.18,0,0,1,36,122.88,54.49,54.49,0,0,1,51.5,83.28,50.86,50.86,0,0,1,88,68h.72A51.5,51.5,0,0,1,120.48,79.4a12,12,0,0,0,15,0A51.41,51.41,0,0,1,168,68a67.24,67.24,0,0,1,29.88,7.4C186.26,89.66,180,105.13,180,120c0,23.33,7.47,42.89,21.25,56.19A103.3,103.3,0,0,1,185.76,197.81ZM128.75,13A43.83,43.83,0,0,1,142.17,1.51a12,12,0,0,1,11.64,21,19.84,19.84,0,0,0-6.11,5.24A12,12,0,0,1,128.75,13Z"/></svg>Download for Mac</a>
     <a class="btn ghost" href="https://github.com/AniPlotStudio/PMX-Viewer"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M212.62,75.17A63.7,63.7,0,0,0,206.39,26,12,12,0,0,0,196,20a63.71,63.71,0,0,0-50,24H126A63.71,63.71,0,0,0,76,20a12,12,0,0,0-10.39,6,63.7,63.7,0,0,0-6.23,49.17A61.5,61.5,0,0,0,52,104v8a60.1,60.1,0,0,0,45.76,58.28A43.66,43.66,0,0,0,92,192v4H76a20,20,0,0,1-20-20,44.05,44.05,0,0,0-44-44,12,12,0,0,0,0,24,20,20,0,0,1,20,20,44.05,44.05,0,0,0,44,44H92v12a12,12,0,0,0,24,0V192a20,20,0,0,1,40,0v40a12,12,0,0,0,24,0V192a43.66,43.66,0,0,0-5.76-21.72A60.1,60.1,0,0,0,220,112v-8A61.5,61.5,0,0,0,212.62,75.17ZM196,112a36,36,0,0,1-36,36H112a36,36,0,0,1-36-36v-8a37.87,37.87,0,0,1,6.13-20.12,11.65,11.65,0,0,0,1.58-11.49,39.9,39.9,0,0,1-.4-27.72,39.87,39.87,0,0,1,26.41,17.8A12,12,0,0,0,119.82,68h32.35a12,12,0,0,0,10.11-5.53,39.84,39.84,0,0,1,26.41-17.8,39.9,39.9,0,0,1-.4,27.72,12,12,0,0,0,1.61,11.53A37.85,37.85,0,0,1,196,104Z"/></svg>View on GitHub</a>
   </div>
   <div class="cmd"><code id="cmd">curl -fsSL https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.sh | bash</code><button id="copy"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg><span>Copy</span></button></div>
   <div class="meta">
-    <span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Free</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>macOS 13+</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Apple silicon &amp; Intel</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,36H48A20,20,0,0,0,28,56v56c0,54.29,26.32,87.22,48.4,105.29,23.71,19.39,47.44,26,48.44,26.29a12.1,12.1,0,0,0,6.32,0c1-.28,24.73-6.9,48.44-26.29,22.08-18.07,48.4-51,48.4-105.29V56A20,20,0,0,0,208,36Zm-4,76c0,35.71-13.09,64.69-38.91,86.15A126.28,126.28,0,0,1,128,219.38a126.14,126.14,0,0,1-37.09-21.23C65.09,176.69,52,147.71,52,112V60H204ZM79.51,144.49a12,12,0,1,1,17-17L112,143l47.51-47.52a12,12,0,0,1,17,17l-56,56a12,12,0,0,1-17,0Z"/></svg>Notarized by Apple</span>
+    <span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Free</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>macOS 13+ · Windows 11</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></svg>Apple silicon &amp; Intel</span><span><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,36H48A20,20,0,0,0,28,56v56c0,54.29,26.32,87.22,48.4,105.29,23.71,19.39,47.44,26,48.44,26.29a12.1,12.1,0,0,0,6.32,0c1-.28,24.73-6.9,48.44-26.29,22.08-18.07,48.4-51,48.4-105.29V56A20,20,0,0,0,208,36Zm-4,76c0,35.71-13.09,64.69-38.91,86.15A126.28,126.28,0,0,1,128,219.38a126.14,126.14,0,0,1-37.09-21.23C65.09,176.69,52,147.71,52,112V60H204ZM79.51,144.49a12,12,0,1,1,17-17L112,143l47.51-47.52a12,12,0,0,1,17,17l-56,56a12,12,0,0,1-17,0Z"/></svg>Notarized by Apple</span>
   </div>
   <div class="shot"><video src="demo.mp4" poster="demo-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="PMX Viewer demo: rotate, zoom, switch display modes, floor grid and dark background"></video></div>
   <div class="credit">Model: YYB Hatsune Miku NT by SANMU YYB · Hatsune Miku © Crypton Future Media, INC. www.piapro.net</div>
@@ -123,7 +123,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M225.6,62.64l-88-48.17a19.91,19.91,0,0,0-19.2,0l-88,48.17A20,20,0,0,0,20,80.19v95.62a20,20,0,0,0,10.4,17.55l88,48.17a19.89,19.89,0,0,0,19.2,0l88-48.17A20,20,0,0,0,236,175.81V80.19A20,20,0,0,0,225.6,62.64ZM128,36.57,200,76,128,115.4,56,76ZM44,96.79l72,39.4v76.67L44,173.44Zm96,116.07V136.19l72-39.4v76.65Z"/></svg><h3>MMD-style shading</h3><p>Uses the model's own toon and sphere textures, so it looks the way the author made it.</p></div>
     <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M232.49,215.51,185,168a92.12,92.12,0,1,0-17,17l47.53,47.54a12,12,0,0,0,17-17ZM44,112a68,68,0,1,1,68,68A68.07,68.07,0,0,1,44,112Z"/></svg><h3>Built for checking</h3><p>Six display modes including wireframe and normals, per-material solo, missing-texture report.</p></div>
     <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg><h3>Copy the view</h3><p>Copy the current view to the clipboard, with an optional transparent background.</p></div>
-    <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,36H48A20,20,0,0,0,28,56v56c0,54.29,26.32,87.22,48.4,105.29,23.71,19.39,47.44,26,48.44,26.29a12.1,12.1,0,0,0,6.32,0c1-.28,24.73-6.9,48.44-26.29,22.08-18.07,48.4-51,48.4-105.29V56A20,20,0,0,0,208,36Zm-4,76c0,35.71-13.09,64.69-38.91,86.15A126.28,126.28,0,0,1,128,219.38a126.14,126.14,0,0,1-37.09-21.23C65.09,176.69,52,147.71,52,112V60H204ZM79.51,144.49a12,12,0,1,1,17-17L112,143l47.51-47.52a12,12,0,0,1,17,17l-56,56a12,12,0,0,1-17,0Z"/></svg><h3>Native and private</h3><p>Written in Swift, works fully offline, collects no data. English, 简体中文, 日本語, 한국어.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M208,36H48A20,20,0,0,0,28,56v56c0,54.29,26.32,87.22,48.4,105.29,23.71,19.39,47.44,26,48.44,26.29a12.1,12.1,0,0,0,6.32,0c1-.28,24.73-6.9,48.44-26.29,22.08-18.07,48.4-51,48.4-105.29V56A20,20,0,0,0,208,36Zm-4,76c0,35.71-13.09,64.69-38.91,86.15A126.28,126.28,0,0,1,128,219.38a126.14,126.14,0,0,1-37.09-21.23C65.09,176.69,52,147.71,52,112V60H204ZM79.51,144.49a12,12,0,1,1,17-17L112,143l47.51-47.52a12,12,0,0,1,17,17l-56,56a12,12,0,0,1-17,0Z"/></svg><h3>Native and private</h3><p>Swift on the Mac, Rust on Windows. Works fully offline, collects no data. English, 简体中文, 日本語, 한국어.</p></div>
   </div>
 </div></section>
 
@@ -142,6 +142,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <div class="step"><p><b>Open it once</b> from Applications. This registers the Quick Look and thumbnail extensions.</p></div>
     <div class="step"><p><b>Press Space</b> on any .pmx file in Finder.</p></div>
   </div>
+  <div style="text-align:center;margin-top:56px">
+  <h3 id="windows" style="font-size:24px;margin:0 0 8px">On Windows 11 (x64 and ARM64)</h3>
+  <p class="sub">Paste into PowerShell. No administrator rights needed. Run it again later to update.</p>
+  <div class="cmd"><code id="cmd-win">irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1 | iex</code><button id="copy-win"><svg class="ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,28H88A12,12,0,0,0,76,40V76H40A12,12,0,0,0,28,88V216a12,12,0,0,0,12,12H168a12,12,0,0,0,12-12V180h36a12,12,0,0,0,12-12V40A12,12,0,0,0,216,28ZM156,204H52V100H156Zm48-48H180V88a12,12,0,0,0-12-12H100V52H204Z"/></svg><span>Copy</span></button></div>
+  </div>
+  <div class="steps" style="margin-top:24px">
+    <div class="step"><p><b>Thumbnails</b> appear for .pmx files in File Explorer's Medium, Large and Extra large icon views.</p></div>
+    <div class="step"><p><b>Preview pane</b> (Alt+P) shows the selected model in 3D. Drag to rotate, scroll to zoom.</p></div>
+    <div class="step"><p><b>Double-click</b> a .pmx file to open it in the viewer, with the same six display modes as on the Mac.</p></div>
+    <div class="step"><p><b>Uninstall</b> with the command in the <a href="https://github.com/AniPlotStudio/PMX-Viewer#windows">README</a>.</p></div>
+  </div>
 </div></section>
 
 <section id="faq" style="padding-top:0"><div class="wrap">
@@ -149,6 +160,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <p class="sub">&nbsp;</p>
   <div class="faq">
     <details><summary>How do I open a PMX file on a Mac?</summary><p>Install PMX Viewer, then select the .pmx file in Finder and press Space, or double-click it to open it in the viewer app.</p></details>
+    <details><summary>How do I see PMX thumbnails in Windows File Explorer?</summary><p>Install PMX Viewer for Windows with the one-line PowerShell command above. .pmx files then show a render of the model as their icon, and the preview pane shows the model in 3D.</p></details>
     <details><summary>Is there a MikuMikuDance viewer for macOS?</summary><p>MikuMikuDance itself runs only on Windows. PMX Viewer is a native Mac app for viewing MMD models (PMX 2.0 and 2.1) without MikuMikuDance.</p></details>
     <details><summary>Can Finder show thumbnails for PMX files?</summary><p>Yes. After installation, the icon of every .pmx file is a render of the model.</p></details>
     <details><summary>Does it play VMD motions or physics?</summary><p>No. PMX Viewer is for looking at models. For animation, use MikuMikuDance, or Blender with the MMD Tools add-on.</p></details>
@@ -169,8 +181,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 var root=document.documentElement,tb=document.getElementById('theme');
 function paint(){var d=root.dataset.theme==='dark';tb.querySelector('.t-dark').style.display=d?'':'none';tb.querySelector('.t-light').style.display=d?'none':'';}
 paint();tb.onclick=function(){localStorage.setItem('theme',root.dataset.theme==='dark'?'light':'dark');window.__applyTheme();paint();};
-var cb=document.getElementById('copy');
-cb.onclick=function(){navigator.clipboard.writeText(document.getElementById('cmd').textContent).then(function(){cb.querySelector('span').textContent='Copied';setTimeout(function(){cb.querySelector('span').textContent='Copy';},1600);});};
+[['copy','cmd'],['copy-win','cmd-win']].forEach(function(p){var cb=document.getElementById(p[0]);
+cb.onclick=function(){navigator.clipboard.writeText(document.getElementById(p[1]).textContent).then(function(){cb.querySelector('span').textContent='Copied';setTimeout(function(){cb.querySelector('span').textContent='Copy';},1600);});};});
 var imgs=[].slice.call(document.querySelectorAll('img[data-cap]')),lb=document.getElementById('lb'),li=lb.querySelector('img'),lc=lb.querySelector('.cap'),cur=0;
 function show(i){cur=(i+imgs.length)%imgs.length;li.src=imgs[cur].src;lc.textContent=(cur+1)+' / '+imgs.length+' · '+imgs[cur].dataset.cap;lb.classList.add('on');}
 imgs.forEach(function(im,i){im.onclick=function(){show(i);};});
