@@ -242,12 +242,36 @@ enum PMXLoader {
     // Add a very light extra shading layer so hard-edged props and blocks still show their facets
     float pmxSoft = mix(0.80, 1.04, saturate(pmxL * 0.5 + 0.5));
     float3 pmxC = _output.color.rgb * pmxFactor * pmxTone * pmxSoft;
+    float pmxSa = 1.0;
     if (pmxSphereMode > 0.5) {
-        float3 pmxSp = pmxSphere.sample(pmxS, float2(pmxN.x * 0.5 + 0.5, 0.5 - pmxN.y * 0.5)).rgb;
+        // Sphere alpha also scales the output, like MMD's default shader (Color.a *= sphere.a);
+        // this keeps glossy overlay layers such as Miku NT's sleeve sheen see-through
+        float4 pmxSp4 = pmxSphere.sample(pmxS, float2(pmxN.x * 0.5 + 0.5, 0.5 - pmxN.y * 0.5));
+        pmxSa = pmxSp4.a;
+        float3 pmxSp = pmxSp4.rgb;
         pmxC = pmxSphereMode < 1.5 ? pmxC * pmxSp : pmxC + pmxSp;
     }
     _output.color.rgb = pmxC;
+    _output.color *= pmxSa;
     """
+
+    /// Overlay layers (sheer or black stockings, tattoos, blush) often reuse the skin's exact positions. MMD draws
+    /// materials in order with a less-or-equal depth test, so a later layer wins the tie and shows. SceneKit keeps the
+    /// first one, so each material is pulled toward the camera by a tiny, order-based fraction of its view distance:
+    /// the picture does not move (the projection is unchanged), only ties now resolve the MMD way.
+    static func setLayer(_ mat: SCNMaterial, _ index: Int) {
+        var mods = mat.shaderModifiers ?? [:]
+        mods[.geometry] = """
+        #pragma arguments
+        float pmxLayer;
+        #pragma body
+        float4 pmxV = scn_node.modelViewTransform * _geometry.position;
+        pmxV.xyz *= 1.0 - pmxLayer;
+        _geometry.position = scn_node.inverseModelViewTransform * pmxV;
+        """
+        mat.shaderModifiers = mods
+        mat.setValue(NSNumber(value: min(Float(index) * 1e-5, 1e-3)), forKey: "pmxLayer")
+    }
 
     static func applyToon(to mat: SCNMaterial, factor: SIMD3<Float>, toon: CGImage?, sphere: CGImage?, sphereMode: Int) {
         mat.lightingModel = .constant
@@ -314,6 +338,7 @@ enum PMXLoader {
             let toon = texture(m.toonIndex, reportMissing: false) ?? sharedToonImage
             let sphere = m.sphereMode > 0 ? texture(m.sphereIndex, reportMissing: false) : nil
             applyToon(to: mat, factor: factor, toon: toon, sphere: sphere, sphereMode: sphere == nil ? 0 : m.sphereMode)
+            setLayer(mat, materials.count)
             materials.append(mat)
         }
 

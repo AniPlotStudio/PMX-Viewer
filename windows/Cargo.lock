@@ -141,14 +141,14 @@ dependencies = [
 
 [[package]]
 name = "pmx_core"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "image",
 ]
 
 [[package]]
 name = "pmx_shell"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "pmx_core",
  "pmx_win",
@@ -158,7 +158,7 @@ dependencies = [
 
 [[package]]
 name = "pmx_win"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "pmx_core",
  "windows",
@@ -179,7 +179,7 @@ dependencies = [
 
 [[package]]
 name = "probe"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "image",
  "pmx_core",
@@ -235,7 +235,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "viewer"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "image",
  "pmx_core",

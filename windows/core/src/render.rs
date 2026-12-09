@@ -321,6 +321,9 @@ impl Scene {
                             return None;
                         }
                         let l = dot(n, light);
+                        // Sphere maps also scale alpha (MMD's default shader: Color.a *= sphere.a), which is how
+                        // glossy overlay layers such as Miku NT's sleeve sheen stay see-through
+                        let mut sphere_a = 1.0;
                         let c = match mode {
                             // Like the macOS unlit mode: the texture color as is (untextured parts keep their material color)
                             Mode::Unlit => [base[0], base[1], base[2]],
@@ -336,6 +339,7 @@ impl Scene {
                                 let mut c = [0, 1, 2].map(|k| base[k] * mat.factor[k] * tone[k] * soft);
                                 if let Some(sp) = mat.sphere.map(|i| &self.textures[i]) {
                                     let q = sp.sample_clamp(n[0] * 0.5 + 0.5, 0.5 - n[1] * 0.5);
+                                    sphere_a = q[3];
                                     for k in 0..3 {
                                         c[k] = if mat.sphere_mode == 1 { c[k] * q[k] } else { c[k] + q[k] };
                                     }
@@ -343,7 +347,7 @@ impl Scene {
                                 c
                             }
                         };
-                        let a = if matches!(mode, Mode::Clay | Mode::Normals) { 1.0 } else { a };
+                        let a = if matches!(mode, Mode::Clay | Mode::Normals) { 1.0 } else { a * sphere_a };
                         Some([c[0], c[1], c[2], a])
                     };
                     if mode != Mode::Wireframe {
@@ -374,7 +378,9 @@ impl Scene {
                                     }
                                     let z = 1.0 / (w0 * s[0][2] + w1 * s[1][2] + w2 * s[2][2]);
                                     let o = (py - by0) * bw + px;
-                                    if z >= dband[o] {
+                                    // Less-or-equal like MMD and SceneKit: overlay layers that reuse the skin's vertices
+                                    // (sheer stockings, tattoos, blush) sit at exactly the same depth and must still draw
+                                    if z > dband[o] {
                                         continue;
                                     }
                                     let (p0, p1, p2) = (w0 * s[0][2] * z, w1 * s[1][2] * z, w2 * s[2][2] * z);

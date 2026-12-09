@@ -1,18 +1,20 @@
 //! Test tool.
 //!   probe render <model.pmx> <out.png> [size] [yaw] [pitch]   render through the core
 //!   probe thumb  <model.pmx> <out.png> [size]                 (Windows) ask the shell for the thumbnail, like Explorer does
+//!   probe mats   <model.pmx>                                  list materials (alpha, double-sided, faces, name, texture)
 //! Prints the elapsed milliseconds on stdout.
 use std::{env, path::Path, time::Instant};
 
 fn main() {
     let a: Vec<String> = env::args().collect();
-    if a.len() < 4 {
+    if a.len() < 3 || (a.len() < 4 && a[1] != "mats") {
         eprintln!("usage: probe render|thumb <model.pmx> <out.png> [size] [yaw] [pitch]");
         std::process::exit(2);
     }
     let size: usize = a.get(4).and_then(|s| s.parse().ok()).unwrap_or(512);
     match a[1].as_str() {
         "render" => render(&a, size),
+        "mats" => mats(&a[2]),
         #[cfg(windows)]
         "thumb" => win::thumb(&a[2], &a[3], size),
         #[cfg(windows)]
@@ -207,5 +209,16 @@ mod win {
             let _ = item.as_raw();
             println!("{ms}");
         }
+    }
+}
+
+/// Lists materials: index, diffuse alpha, double-sided, texture file, face count
+fn mats(path: &str) {
+    let data = std::fs::read(path).expect("read");
+    let m = pmx_core::pmx::parse(&data).expect("parse");
+    for (i, x) in m.materials.iter().enumerate() {
+        let tex = if x.texture >= 0 { m.textures.get(x.texture as usize).cloned().unwrap_or_default() } else { String::new() };
+        let sph = if x.sphere >= 0 { m.textures.get(x.sphere as usize).cloned().unwrap_or_default() } else { String::new() };
+        println!("{i}\t{:.2}\t{}\t{}\t{}\t{}\tdiffuse={:.2?} ambient={:.2?} sphere={}:{} toon={}/{} {}", x.diffuse[3], x.double_sided as u8, x.index_count / 3, x.name, tex, &x.diffuse[..3], x.ambient, x.sphere_mode, sph, x.toon, x.shared_toon, if x.toon >= 0 { m.textures.get(x.toon as usize).cloned().unwrap_or_default() } else { String::new() });
     }
 }

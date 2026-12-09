@@ -185,6 +185,7 @@ final class PMXSceneView: SCNView {
         }
         geometry.materials = originalMaterials.enumerated().map { i, m in
             let v = variant(m)
+            if v !== m { PMXLoader.setLayer(v, i) }   // stand-ins keep the layer order of the originals
             if hiddenMaterials.contains(i) {
                 let h = (v === m ? m.copy() as! SCNMaterial : v)
                 h.colorBufferWriteMask = []
