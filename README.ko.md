@@ -4,7 +4,7 @@
 
 [![Release](https://img.shields.io/github/v/release/AniPlotStudio/PMX-Viewer)](../../releases/latest)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple)
-![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows)
+![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4?logo=windows)
 ![Apple silicon + Intel + x64 + ARM64](https://img.shields.io/badge/arch-Apple%20silicon%20%7C%20Intel%20%7C%20x64%20%7C%20ARM64-555555)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE.md)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-orange)
@@ -72,7 +72,7 @@ PMX Viewer는 PMX 2.0 / 2.1 파일의 메시, 재질, 텍스처를 표시하며,
 
 - macOS 13 Ventura 이상
 - Apple silicon 또는 Intel Mac
-- Windows 11(x64 또는 ARM64), [Windows](#windows) 참고
+- Windows 10 이상(x64 또는 ARM64), [Windows](#windows) 참고
 
 ## 설치(Mac)
 

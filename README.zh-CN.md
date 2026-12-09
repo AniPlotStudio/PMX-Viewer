@@ -4,7 +4,7 @@
 
 [![Release](https://img.shields.io/github/v/release/AniPlotStudio/PMX-Viewer)](../../releases/latest)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple)
-![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows)
+![Windows 10+](https://img.shields.io/badge/Windows-10%2B-0078D4?logo=windows)
 ![Apple silicon + Intel + x64 + ARM64](https://img.shields.io/badge/arch-Apple%20silicon%20%7C%20Intel%20%7C%20x64%20%7C%20ARM64-555555)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE.md)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-orange)
@@ -72,7 +72,7 @@ PMX Viewer 显示 PMX 2.0 和 2.1 文件的网格、材质和贴图。材质按 
 
 - macOS 13 Ventura 或更新版本
 - Apple 芯片或 Intel 芯片的 Mac
-- Windows 11（x64 或 ARM64），见 [Windows](#windows)
+- Windows 10 或更新版本（x64 或 ARM64），见 [Windows](#windows)
 
 ## 安装（Mac）
 
