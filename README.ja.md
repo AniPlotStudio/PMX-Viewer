@@ -5,7 +5,7 @@
 [![Release](https://img.shields.io/github/v/release/AniPlotStudio/PMX-Viewer)](../../releases/latest)
 ![macOS 13+](https://img.shields.io/badge/macOS-13%2B-000000?logo=apple)
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?logo=windows)
-![Apple silicon + Intel](https://img.shields.io/badge/arch-Apple%20silicon%20%7C%20Intel-555555)
+![Apple silicon + Intel + x64 + ARM64](https://img.shields.io/badge/arch-Apple%20silicon%20%7C%20Intel%20%7C%20x64%20%7C%20ARM64-555555)
 [![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE.md)
 ![Languages](https://img.shields.io/badge/UI-EN%20%7C%20%E4%B8%AD%E6%96%87%20%7C%20%E6%97%A5%E6%9C%AC%E8%AA%9E%20%7C%20%ED%95%9C%EA%B5%AD%EC%96%B4-orange)
 
@@ -29,8 +29,8 @@ irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.
 
 ## PMX Viewer の特長
 
-- **Mac で PMX ファイルをワンキーで開く。** Finder でスペースキーを押すとモデルが 3D で表示され、クイックルックの中で回転・ズーム・移動できます。
-- **目当てのモデルがひと目でわかる。** Finder のサムネイルに各モデルの全身が表示され、ダウンロードしたモデルが同じアイコンの山になりません。
+- **Finder でもエクスプローラーでもすぐ 3D プレビュー。** Mac はスペースキー（クイックルック）、Windows はプレビューウィンドウ（`Alt+P`）で、重いソフトを立ち上げずに回転・ズーム・移動できます。
+- **目当てのモデルがひと目でわかる。** Finder でも Windows エクスプローラーでも、サムネイルに各モデルの全身が表示され、ダウンロードしたモデルが同じアイコンの山になりません。
 - **作者の意図どおりの見た目。** モデル自身のトゥーン・スフィアテクスチャを使い、MMD 風に描画します。
 - **モデルのチェックに便利。** ワイヤーフレームや法線を含む 6 つの表示モード、材質ごとの単独表示、見つからないテクスチャの一覧。
 - **ネイティブ・プライベート・安全。** Mac 版は Swift 製（Apple の署名・公証済み）、Windows 版は Rust 製（x64・ARM64 対応）。完全オフラインで動作し、データは一切収集しません。
@@ -42,10 +42,10 @@ irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.
 - [PMX Viewer の特長](#pmx-viewer-の特長)
 - [機能](#機能)
 - [動作環境](#動作環境)
-- [インストール](#インストール)
+- [インストール（Mac）](#インストールmac)
 - [Windows](#windows)
-- [使い方](#使い方)
-- [設定](#設定)
+- [使い方（Mac）](#使い方mac)
+- [設定（Mac）](#設定mac)
 - [よくある質問](#よくある質問)
 - [困ったときは](#困ったときは)
 - [アンインストール](#アンインストール)
@@ -56,13 +56,13 @@ irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.
 
 | | |
 |---|---|
-| **クイックルック** | Finder で `.pmx` を選んでスペースキー。モデルを回転・ズーム・移動できます。 |
-| **サムネイル** | Finder の `.pmx` アイコンにモデルの全身が表示されます。 |
-| **ビューア** | `.pmx` をダブルクリックすると、同じ操作のウインドウで開きます。 |
-| **表示モード** | テクスチャ、フラット（ライティングなし）、クレイ、テクスチャ + ワイヤーフレーム、ワイヤーフレーム、法線カラー。 |
-| **確認用** | 床グリッド、ダーク／ライト背景、材質ごとの表示・非表示・単独表示、見つからないテクスチャの一覧。 |
-| **画像の書き出し** | 表示中の画面をクリップボードにコピー（背景透過も可）。 |
-| **表示言語** | 英語・簡体字中国語・日本語・韓国語。システムの言語に合わせます。 |
+| **即時プレビュー** | **Mac:** Finder で `.pmx` を選んでスペースキー（クイックルック）。**Windows:** エクスプローラーのプレビューウィンドウ（`Alt+P`）でそのまま回転・ズーム・移動。 |
+| **サムネイル** | Finder と Windows エクスプローラーの両方で、`.pmx` アイコンにモデルの全身 3D 描画を表示します。 |
+| **ビューア** | Mac でも Windows でも `.pmx` をダブルクリックすると軽量な独立ウインドウで開きます。 |
+| **表示モード** | 両 OS 共通の 6 モード：テクスチャ、フラット（ライティングなし）、クレイ、テクスチャ + ワイヤーフレーム、ワイヤーフレーム、法線カラー。 |
+| **確認用** | 両 OS でダーク／ライト背景に対応。Mac 版はさらに床グリッド、材質ごとの表示・非表示・単独表示、見つからないテクスチャの一覧を搭載。 |
+| **画像の書き出し** | Mac 版で表示中の画面をクリップボードにコピー（背景透過も可）。 |
+| **表示言語** | Mac 版は英語・簡体字中国語・日本語・韓国語（システムの言語に自動対応）。Windows 版の UI は現在英語です。 |
 
 ![表示モード](docs/display-modes.png)
 
@@ -74,7 +74,7 @@ PMX 2.0／2.1 のメッシュ、材質、テクスチャを表示します。材
 - Apple シリコンまたは Intel の Mac
 - Windows 11（x64 または ARM64）、[Windows](#windows) を参照
 
-## インストール
+## インストール（Mac）
 
 ### 1 行でインストール
 
@@ -123,12 +123,24 @@ x64 版か ARM64 版を自動で選び、SHA-256 を確認してユーザーフ�
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1))) -Uninstall
 ```
 
+### 手動インストール（ZIP）
+
+1. [Releases](../../releases/latest) ページから `PMX-Viewer-<version>-windows-x64.zip`（Intel／AMD PC）または `PMX-Viewer-<version>-windows-arm64.zip`（ARM PC）をダウンロードします。
+2. 展開せずに PowerShell でダウンロードした ZIP を指定してインストールします：
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1))) -From "<ZIP のパス>"
+```
+
+サムネイルやプレビューウィンドウを登録せず単体ビューアだけ試したい場合は、ZIP を展開して `PMXViewer.exe` をそのまま起動できます。
+
 ### 補足
 
+- PowerShell の 1 行コマンドでのインストールに管理者権限は不要です。
 - ネットワーク共有上のモデルは、サムネイルにテクスチャが付きません。Windows がファイルの場所を渡さないためです。モデルのフォルダーをローカルドライブにコピーすると表示されます。
 - サムネイルが古いアイコンのままなら、サインアウトし直すかエクスプローラーを再起動してください。
 
-## 使い方
+## 使い方（Mac）
 
 ### クイックルック
 
@@ -177,12 +189,12 @@ Finder で `.pmx` を選んで **スペースキー**。下のマウス・トラ
 | 背景 | ライト背景とダーク背景を切り替え |
 | 材質一覧 | チェックで表示／非表示、**単独** でその材質だけ表示、**すべて表示**／**すべて非表示** |
 | 画像をコピー | 表示中の画面をクリップボードへ。⌥ クリックで背景透過 |
-| 設定 | [設定](#設定) を参照 |
+| 設定 | [設定（Mac）](#設定mac) を参照 |
 | 操作方法 | マウス・トラックパッド・キーボード操作の一覧 |
 
 見つからないテクスチャがあると左上にオレンジのラベルが出て、クリックすると不足ファイルを確認できます。
 
-## 設定
+## 設定（Mac）
 
 歯車ボタンをクリックします。設定はクイックルックとビューアで共通です。
 
@@ -199,8 +211,17 @@ Finder で `.pmx` を選んで **スペースキー**。下のマウス・トラ
 **Mac で PMX ファイルを開くには？**
 PMX Viewer をインストールし、Finder で `.pmx` ファイルを選んでスペースキーを押すか、ダブルクリックしてビューアで開きます。
 
+**Windows エクスプローラーで PMX のサムネイルや 3D プレビューを表示するには？**
+上の 1 行 PowerShell コマンドで Windows 版をインストールしてください。`.pmx` アイコンにモデルの 3D 描画が表示され、プレビューウィンドウ（`Alt+P`）で 3D 確認、ダブルクリックでビューアが開きます。
+
+**Windows の x64 と ARM64 のどちらを選べばいいですか？**
+一般的な Intel／AMD PC は `x64`、Snapdragon などの ARM Windows PC（Apple シリコン Mac 上の Windows 仮想マシンを含む）は `arm64` です。1 行コマンドなら自動で判定されます。
+
+**Windows 版のインストールに管理者権限は必要ですか？**
+不要です。`%LOCALAPPDATA%\Programs\PMX Viewer` にインストールされ、現在のユーザー配下のレジストリ（`HKCU`）のみを登録します。
+
 **macOS 用の MikuMikuDance ビューアはありますか？**
-MikuMikuDance 本体は Windows 専用です。PMX Viewer は、MikuMikuDance なしで MMD モデル（PMX 2.0／2.1）を表示できる Mac ネイティブアプリです。
+MikuMikuDance 本体は Windows 専用です。PMX Viewer は、MikuMikuDance なしで MMD モデル（PMX 2.0／2.1）を表示できる Mac・Windows ネイティブアプリです。
 
 **Finder で PMX ファイルのサムネイルを表示できますか？**
 はい。インストール後は、すべての `.pmx` ファイルのアイコンがモデルの描画になります。
@@ -217,13 +238,14 @@ MikuMikuDance 本体は Windows 専用です。PMX Viewer は、MikuMikuDance �
 ## 困ったときは
 
 **スペースキーを押してもアイコンしか表示されない。**
-アプリケーションから PMX Viewer を一度起動し、ターミナルで `qlmanage -r` を実行してください。クイックルックの機能拡張で PMX Viewer がオンになっているかも確認してください（[インストール](#インストール) 参照）。他の PMX 用クイックルックプラグインが入っている場合は削除してください。システムは同時に一つしか使いません。
+アプリケーションから PMX Viewer を一度起動し、ターミナルで `qlmanage -r` を実行してください。クイックルックの機能拡張で PMX Viewer がオンになっているかも確認してください（[インストール（Mac）](#インストールmac) 参照）。他の PMX 用クイックルックプラグインが入っている場合は削除してください。システムは同時に一つしか使いません。
 
 **モデルが白い、または一部にテクスチャがない。**
 テクスチャはモデル内に記録されたパスを、`.pmx` ファイルの場所を基準に読み込みます。左上のオレンジのラベルで不足ファイルを確認し、テクスチャのフォルダをモデルの隣に置いてください。DDS テクスチャには未対応です。
 
 **サムネイルが古いアイコンのまま。**
-ターミナルで `qlmanage -r cache` を実行し、Finder のウインドウを開き直してください。
+- **Mac:** ターミナルで `qlmanage -r cache` を実行し、Finder のウインドウを開き直してください。
+- **Windows:** サインアウトし直すかエクスプローラーを再起動してください。ネットワーク共有上のモデルはローカルドライブにコピーするとテクスチャが表示されます。
 
 **モデルが小さすぎる・大きすぎる・中央にない。**
 画面をダブルクリックするか `F` キーでリセットしてください。体から離れた頂点を含むモデルは、それも含めて表示されるので、ズームと移動で近づいてください。
@@ -233,15 +255,26 @@ DMG がこのリポジトリの Releases ページからダウンロードした
 
 ## アンインストール
 
+### Mac
+
 1. PMX Viewer を終了し、アプリケーションからゴミ箱に移動します。
 2. 必要なら設定フォルダ `~/Library/Group Containers/<TeamID>.com.aniplot.pmxviewer` を削除します。
 3. ターミナルで `qlmanage -r` を実行します。
 
+### Windows
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/AniPlotStudio/PMX-Viewer/main/scripts/get.ps1))) -Uninstall
+```
+
+`%LOCALAPPDATA%\Programs\PMX Viewer`、スタートメニューのショートカット、登録されたレジストリ項目をすべて削除します。
+
 ## プライバシーと権限
 
-PMX Viewer は完全にオフラインで動作し、データを収集しません。
+PMX Viewer は Mac・Windows ともに完全にオフラインで動作し、データを収集しません。
 
-クイックルック拡張はサンドボックス内で動きますが、テクスチャは通常モデルの隣のフォルダにあるため、ディスク全体の読み取り専用アクセスを申請しています。読み込むのはプレビュー中の `.pmx` と、そこから参照されるテクスチャ（モデルから最大 2 階層上まで）だけで、自身の設定ファイル以外には何も書き込みません。この権限のため、Mac App Store ではなくここで配布しています。
+- **Mac:** クイックルック拡張はサンドボックス内で動きますが、テクスチャは通常モデルの隣のフォルダにあるため、ディスク全体の読み取り専用アクセスを申請しています。読み込むのはプレビュー中の `.pmx` と、そこから参照されるテクスチャ（モデルから最大 2 階層上まで）だけで、自身の設定ファイル以外には何も書き込みません。この権限のため、Mac App Store ではなくここで配布しています。
+- **Windows:** ユーザーフォルダー（`%LOCALAPPDATA%\Programs\PMX Viewer`）のみにインストールし、現在のユーザーのレジストリ（`HKCU`）だけに `.pmx` 拡張を登録します。管理者権限も常駐サービスも不要で、選択した `.pmx` ファイルとその周辺のテクスチャ（最大 2 階層上まで）だけを読み込みます。
 
 ## ライセンス
 
