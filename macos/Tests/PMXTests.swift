@@ -46,6 +46,110 @@ private func write(_ data: Data, name: String = "model.pmx") throws -> URL {
     return url
 }
 
+/// Builds a PMX 2.0 file of axis-aligned quads facing the camera, one material per quad, in the given order.
+/// z follows PMX (left-handed): a smaller z is closer to a camera looking from the front.
+/// `spurZ` adds a small triangle at that depth, placed behind the test camera so it is never seen; it only moves the
+/// material's bounds toward the camera.
+private struct Quad { var z: Float; var texture: String; var spurZ: Float? = nil }
+private func makeLayeredPMX(_ quads: [Quad]) -> Data {
+    var d = Data()
+    func u8(_ v: UInt8) { d.append(v) }
+    func i32(_ v: Int32) { withUnsafeBytes(of: v.littleEndian) { d.append(contentsOf: $0) } }
+    func f32(_ v: Float) { withUnsafeBytes(of: v.bitPattern.littleEndian) { d.append(contentsOf: $0) } }
+    func text(_ s: String) { let b = s.data(using: .utf16LittleEndian)!; i32(Int32(b.count)); d.append(b) }
+    var verts: [SIMD3<Float>] = [], faces: [[UInt8]] = []
+    for q in quads {
+        let b = UInt8(verts.count)
+        verts += [[-1, -1, q.z], [1, -1, q.z], [1, 1, q.z], [-1, 1, q.z]]
+        var f: [UInt8] = [b, b + 1, b + 2, b, b + 2, b + 3]
+        if let z = q.spurZ {
+            verts += [[0, 0, z], [1, 0, z], [0, 1, z]]
+            f += [b + 4, b + 5, b + 6]
+        }
+        faces.append(f)
+    }
+    d.append(contentsOf: Array("PMX ".utf8)); f32(2.0)
+    u8(8); [0, 0, 1, 1, 1, 1, 1, 1].forEach { u8($0) }
+    text("layers"); text("layers"); text(""); text("")
+    i32(Int32(verts.count))
+    for v in verts {
+        f32(v.x); f32(v.y); f32(v.z); f32(0); f32(0); f32(-1); f32((v.x + 1) / 2); f32((1 - v.y) / 2)
+        u8(0); u8(0); f32(1)
+    }
+    i32(Int32(faces.joined().count)); faces.joined().forEach(u8)
+    i32(Int32(quads.count)); quads.forEach { text($0.texture) }
+    i32(Int32(quads.count))
+    for (i, f) in faces.enumerated() {
+        text("m\(i)"); text("m\(i)")
+        f32(1); f32(1); f32(1); f32(1)
+        for _ in 0..<4 { f32(0) }
+        f32(0.4); f32(0.4); f32(0.4)          // ambient, so ambient + diffuse × 0.6 = 1
+        u8(1)
+        for _ in 0..<5 { f32(0) }
+        u8(UInt8(i)); u8(UInt8(bitPattern: -1)); u8(0)
+        u8(1); u8(0)
+        text("")
+        i32(Int32(f.count))
+    }
+    return d
+}
+
+/// Solid-color RGBA PNG
+private func writePNG(_ dir: URL, _ name: String, r: CGFloat, g: CGFloat, b: CGFloat, a: CGFloat) throws {
+    let ctx = CGContext(data: nil, width: 4, height: 4, bitsPerComponent: 8, bytesPerRow: 0,
+                        space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    ctx.setFillColor(CGColor(red: r, green: g, blue: b, alpha: a)); ctx.fill(CGRect(x: 0, y: 0, width: 4, height: 4))
+    try NSBitmapImageRep(cgImage: ctx.makeImage()!).representation(using: .png, properties: [:])!
+        .write(to: dir.appendingPathComponent(name))
+}
+
+/// Renders the model from the front on black and returns the center pixel (0...255)
+private func renderCenter(_ quads: [Quad], textures: (URL) throws -> Void) throws -> (r: Int, g: Int, b: Int) {
+    let url = try write(makeLayeredPMX(quads))
+    try textures(url.deletingLastPathComponent())
+    let (scene, _) = try PMXLoader.makeScene(url: url)
+    scene.background.contents = NSColor.black
+    let cam = SCNNode(); cam.camera = SCNCamera(); cam.position = SCNVector3(0, 0, 6)
+    scene.rootNode.addChildNode(cam)
+    let renderer = SCNRenderer(device: MTLCreateSystemDefaultDevice(), options: nil)
+    renderer.scene = scene; renderer.pointOfView = cam
+    let image = renderer.snapshot(atTime: 0, with: CGSize(width: 32, height: 32), antialiasingMode: .none)
+    let rep = NSBitmapImageRep(data: image.tiffRepresentation!)!
+    let c = rep.colorAt(x: rep.pixelsWide / 2, y: rep.pixelsHigh / 2)!.usingColorSpace(.deviceRGB)!
+    return (Int(c.redComponent * 255), Int(c.greenComponent * 255), Int(c.blueComponent * 255))
+}
+
+final class DrawOrderTests: XCTestCase {
+    func testPartsFollowPMXMaterialOrder() throws {
+        let (scene, _) = try PMXLoader.makeScene(url: try write(makeLayeredPMX([Quad(z: 1, texture: "a.png"), Quad(z: 0, texture: "b.png"), Quad(z: -1, texture: "c.png")])))
+        let parts = try XCTUnwrap(scene.pmxModelNode?.pmxParts)
+        XCTAssertEqual(parts.map(\.renderingOrder), [0, 1, 2])
+        XCTAssertEqual(parts.map { $0.geometry?.firstMaterial?.name }, ["m0", "m1", "m2"])
+    }
+
+    /// Layered clothes: an opaque inner layer, then a see-through outer layer in front of it. MMD blends the outer one over
+    /// the inner one; drawing the outer layer first would hide the inner one through the depth buffer.
+    /// The inner layer's bounds reach further toward the camera than the outer layer's (like a robe lining that wraps
+    /// around the body), which is what made SceneKit's own sorting draw the outer layer first.
+    func testSeeThroughOuterLayerShowsInnerLayer() throws {
+        let c = try renderCenter([Quad(z: 1, texture: "inner.png", spurZ: -9), Quad(z: -1, texture: "outer.png")]) { dir in
+            try writePNG(dir, "inner.png", r: 1, g: 0, b: 0, a: 1)
+            try writePNG(dir, "outer.png", r: 0, g: 0, b: 1, a: 0.5)
+        }
+        XCTAssertGreaterThan(c.r, 50, "the inner red layer must show through the half-transparent outer layer, got \(c)")
+        XCTAssertGreaterThan(c.b, 50, "the outer blue layer must be blended on top, got \(c)")
+    }
+
+    /// The empty (fully transparent) part of a texture drawn first must not block layers drawn later behind it
+    func testFullyTransparentPixelsDoNotBlockLaterLayers() throws {
+        let c = try renderCenter([Quad(z: -1, texture: "empty.png"), Quad(z: 1, texture: "behind.png", spurZ: -9)]) { dir in
+            try writePNG(dir, "empty.png", r: 0, g: 0, b: 0, a: 0)
+            try writePNG(dir, "behind.png", r: 1, g: 0, b: 0, a: 1)
+        }
+        XCTAssertGreaterThan(c.r, 150, "the red layer behind an empty texture area must be visible, got \(c)")
+    }
+}
+
 final class LoaderTests: XCTestCase {
     func testParsesTriangleAndFlipsZ() throws {
         let m = try PMXLoader.load(url: try write(makePMX()))
@@ -119,7 +223,7 @@ final class LoaderTests: XCTestCase {
 
     func testUntexturedMaterialUsesDiffuseColor() throws {
         let (scene, _) = try PMXLoader.makeScene(url: try write(makePMX()))
-        let color = try XCTUnwrap(scene.pmxModelNode?.geometry?.materials.first?.diffuse.contents as? NSColor)
+        let color = try XCTUnwrap(scene.pmxModelNode?.pmxMaterials.first?.diffuse.contents as? NSColor)
         // ambient 0 + diffuse (1, 0.5, 0.5) × light 0.6
         XCTAssertEqual(color.redComponent, 0.6, accuracy: 0.01)
         XCTAssertEqual(color.greenComponent, 0.3, accuracy: 0.01, "a material without a texture must use the diffuse color from the PMX, not white")
@@ -127,7 +231,7 @@ final class LoaderTests: XCTestCase {
 
     func testToonShaderIsApplied() throws {
         let (scene, _) = try PMXLoader.makeScene(url: try write(makePMX()))
-        let m = try XCTUnwrap(scene.pmxModelNode?.geometry?.materials.first)
+        let m = try XCTUnwrap(scene.pmxModelNode?.pmxMaterials.first)
         XCTAssertEqual(m.lightingModel, .constant)
         XCTAssertNotNil(m.shaderModifiers?[.fragment])
         XCTAssertNotNil(m.value(forKey: "pmxToon"))
@@ -135,7 +239,7 @@ final class LoaderTests: XCTestCase {
 
     func testHiddenMaterialSkipped() throws {
         let (scene, _) = try PMXLoader.makeScene(url: try write(makePMX(alpha: 0)))
-        XCTAssertEqual(scene.pmxModelNode?.geometry?.elements.count, 0)
+        XCTAssertEqual(scene.pmxModelNode?.pmxParts.count, 0)
     }
 
 }
@@ -193,22 +297,22 @@ final class CameraTests: XCTestCase {
 
     func testDisplayModesKeepMaterialCountAndRestore() throws {
         let v = try makeView()
-        let original = v.scene!.pmxModelNode!.geometry!.materials
+        let original = v.scene!.pmxModelNode!.pmxMaterials
         for mode in PMXSceneView.DisplayMode.allCases {
             v.displayMode = mode
-            XCTAssertEqual(v.scene!.pmxModelNode!.geometry!.materials.count, original.count)
+            XCTAssertEqual(v.scene!.pmxModelNode!.pmxMaterials.count, original.count)
         }
         v.displayMode = .textured
-        XCTAssertTrue(v.scene!.pmxModelNode!.geometry!.materials[0] === original[0], "switching back to Texture must restore the original materials")
+        XCTAssertTrue(v.scene!.pmxModelNode!.pmxMaterials[0] === original[0], "switching back to Texture must restore the original materials")
     }
 
     func testHiddenMaterialSurvivesModeChange() throws {
         let v = try makeView()
         v.setMaterial(0, visible: false)
         v.displayMode = .clay
-        XCTAssertTrue(v.scene!.pmxModelNode!.geometry!.materials[0].colorBufferWriteMask.isEmpty)
+        XCTAssertTrue(v.scene!.pmxModelNode!.pmxMaterials[0].colorBufferWriteMask.isEmpty)
         v.showAllMaterials()
-        XCTAssertFalse(v.scene!.pmxModelNode!.geometry!.materials[0].colorBufferWriteMask.isEmpty)
+        XCTAssertFalse(v.scene!.pmxModelNode!.pmxMaterials[0].colorBufferWriteMask.isEmpty)
     }
 }
 

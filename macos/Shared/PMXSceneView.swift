@@ -117,7 +117,7 @@ final class PMXSceneView: SCNView {
         pointOfView = cameraNode
 
         let node = scene.pmxModelNode ?? scene.rootNode
-        originalMaterials = node.geometry?.materials ?? []
+        originalMaterials = node.pmxMaterials
         hiddenMaterials.removeAll()
         overlayNode = nil
         applyMaterials()
@@ -149,7 +149,7 @@ final class PMXSceneView: SCNView {
 
     /// Builds a stand-in for each material per display mode; the original materials are untouched and restored when switching back to Texture
     private func applyMaterials() {
-        guard let node = scene?.pmxModelNode, let geometry = node.geometry else { return }
+        guard let node = scene?.pmxModelNode else { return }
         overlayNode?.removeFromParentNode(); overlayNode = nil
         func variant(_ m: SCNMaterial) -> SCNMaterial {
             switch displayMode {
@@ -183,7 +183,7 @@ final class PMXSceneView: SCNView {
                 return c
             }
         }
-        geometry.materials = originalMaterials.enumerated().map { i, m in
+        node.pmxMaterials = originalMaterials.enumerated().map { i, m in
             let v = variant(m)
             if v !== m { PMXLoader.setLayer(v, i) }   // stand-ins keep the layer order of the originals
             if hiddenMaterials.contains(i) {
@@ -194,8 +194,10 @@ final class PMXSceneView: SCNView {
             }
             return v
         }
-        if displayMode == .texturedWire, let copy = geometry.copy() as? SCNGeometry {
-            copy.materials = originalMaterials.enumerated().map { i, _ in
+        if displayMode == .texturedWire {
+            let o = SCNNode()
+            for (i, part) in node.pmxParts.enumerated() {
+                guard let copy = part.geometry?.copy() as? SCNGeometry else { continue }
                 let w = SCNMaterial()
                 w.fillMode = .lines
                 w.lightingModel = .constant
@@ -205,10 +207,11 @@ final class PMXSceneView: SCNView {
                 w.blendMode = .alpha
                 w.isDoubleSided = true
                 if hiddenMaterials.contains(i) { w.colorBufferWriteMask = [] }
-                return w
+                copy.materials = [w]
+                let wire = SCNNode(geometry: copy)
+                wire.renderingOrder = 1_000_000 + i   // after every model part
+                o.addChildNode(wire)
             }
-            let o = SCNNode(geometry: copy)
-            o.renderingOrder = 10
             node.addChildNode(o)
             overlayNode = o
         }

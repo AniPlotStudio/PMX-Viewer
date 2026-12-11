@@ -23,3 +23,16 @@ extension PMXModel {
         return nameEn
     }
 }
+
+extension SCNNode {
+    static let pmxPartName = "pmxPart"
+    /// One child per drawn PMX material, in PMX order
+    var pmxParts: [SCNNode] {
+        childNodes.filter { $0.name == SCNNode.pmxPartName }.sorted { $0.renderingOrder < $1.renderingOrder }
+    }
+    /// The model's materials in PMX order; assigning replaces them part by part
+    var pmxMaterials: [SCNMaterial] {
+        get { pmxParts.compactMap { $0.geometry?.firstMaterial } }
+        set { for (part, m) in zip(pmxParts, newValue) { part.geometry?.materials = [m] } }
+    }
+}

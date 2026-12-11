@@ -253,6 +253,9 @@ enum PMXLoader {
     }
     _output.color.rgb = pmxC;
     _output.color *= pmxSa;
+    // Like MMD's alpha test: fully transparent pixels draw nothing and leave the depth buffer alone,
+    // so the empty parts of a cloth texture never hide the layers behind them
+    if (_output.color.a < 0.004) { discard_fragment(); }
     """
 
     /// Overlay layers (sheer or black stockings, tattoos, blush) often reuse the skin's exact positions. MMD draws
@@ -342,10 +345,20 @@ enum PMXLoader {
             materials.append(mat)
         }
 
-        let geometry = SCNGeometry(sources: [vertexSource, normalSource, uvSource], elements: elements)
-        geometry.materials = materials
-        let node = SCNNode(geometry: geometry)
+        // MMD draws materials strictly in file order, and layered clothes rely on it: inner layers first, see-through
+        // outer layers blended on top. SceneKit does not keep the element order of a single geometry once materials
+        // are blended, so an outer layer could be drawn first and hide the inner one through the depth buffer.
+        // Each material therefore gets its own child node, and renderingOrder pins the PMX order.
+        let node = SCNNode()
         node.name = "model"
+        for (i, element) in elements.enumerated() {
+            let part = SCNGeometry(sources: [vertexSource, normalSource, uvSource], elements: [element])
+            part.materials = [materials[i]]
+            let child = SCNNode(geometry: part)
+            child.name = SCNNode.pmxPartName
+            child.renderingOrder = i
+            node.addChildNode(child)
+        }
         if lo.x <= hi.x { node.boundingBox = (SCNVector3(lo), SCNVector3(hi)) }
 
         let scene = SCNScene()
